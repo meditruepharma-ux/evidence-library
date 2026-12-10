@@ -271,6 +271,7 @@
     .b-completed { background: #e0e7ff; color: #3730a3; }
     .b-cited { background: #fef3c7; color: #92400e; }
     .b-oa { background: #e0f2fe; color: #0369a1; }
+    .b-paywall { background: #f1f5f9; color: #64748b; }
     .b-id { background: #f1f5f9; color: #475569; }
     .title {
       font-size: 15.5px;
@@ -328,15 +329,16 @@
     }
     .actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 7px;
       margin-top: 12px;
       padding-top: 11px;
       border-top: 1px solid var(--border);
     }
     .btn {
-      flex: 1;
+      flex: 1 1 auto;
       text-align: center;
-      padding: 8px 6px;
+      padding: 8px 8px;
       border-radius: 8px;
       font-size: 12px;
       font-weight: 600;
@@ -345,6 +347,11 @@
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
+    }
+    .btn-full {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
     .btn-pub {
       background: #eff6ff;
@@ -412,6 +419,75 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
+    }
+    /* Full-Article Reader Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 60;
+      overflow-y: auto;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: block; }
+    .modal-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+    }
+    .modal-head {
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+    }
+    .modal-head span {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #bae6fd;
+    }
+    .close-modal {
+      background: rgba(255,255,255,0.16);
+      border: none;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 18px 16px 28px;
+      font-size: 14px;
+      color: #1e293b;
+      line-height: 1.65;
+    }
+    .modal-body h2 {
+      font-size: 18px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .modal-body h3 {
+      font-size: 15px;
+      color: var(--primary);
+      margin: 18px 0 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+    .modal-body p {
+      margin-bottom: 11px;
     }
     footer {
       text-align: center;
@@ -489,6 +565,17 @@
   </div>
 </div>
 
+<!-- In-App Full Paper Reader Modal -->
+<div class="modal-backdrop" id="readerModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <span>Open-Access Full Trial Reader (PMC)</span>
+      <button class="close-modal" onclick="closeReader()">✕ Close</button>
+    </div>
+    <div class="modal-body" id="readerBody">Loading full manuscript...</div>
+  </div>
+</div>
+
 <footer>
   Aggregating PubMed, MEDLINE, PubMed Central, ClinicalTrials.gov &amp; medRxiv • Free Physician Portal by Meditrue Pharmaceuticals
 </footer>
@@ -553,7 +640,7 @@
   let activeSpec = 'all';
   let studies = [];
   let nextToken = '';
-  let savedList = JSON.parse(localStorage.getItem('obgyn_global_saved_v4') || '[]');
+  let savedList = JSON.parse(localStorage.getItem('obgyn_global_saved_v5') || '[]');
 
   const esc = (s) => String(s || '')
     .replace(/&/g, '&amp;')
@@ -563,25 +650,24 @@
     .replace(/'/g, '&#39;');
 
   const cleanHtml = (h) => {
-    const spaced = String(h || '')
-      .replace(/<\/(h[1-6]|title|sec|p|div|li|br)>/gi, ': ')
-      .replace(/<[^>]+>/g, ' ');
-    const d = document.createElement('div');
-    d.innerHTML = spaced;
-    return (d.textContent || d.innerText || '')
+    const withBreaks = String(h || '')
+      .replace(/<\/(title|h[1-6])>/gi, ': ')
+      .replace(/<\/(sec|p|div|li|br)>/gi, ' ');
+    const doc = new DOMParser().parseFromString(withBreaks, 'text/html');
+    return (doc.body.textContent || '')
       .replace(/\s*:\s*:\s*/g, ': ')
       .replace(/\s+/g, ' ')
       .trim();
   };
 
-  async function fetchWithTimeout(url, ms = 8500) {
+  async function fetchWithTimeout(url, ms = 8500, asText = false) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), ms);
     try {
       const res = await fetch(url, { signal: ctrl.signal });
       clearTimeout(timer);
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      return await res.json();
+      return asText ? await res.text() : await res.json();
     } catch (err) {
       clearTimeout(timer);
       throw err;
@@ -726,8 +812,10 @@
 
       const mapped = items.map(item => {
         const pmid = item.pmid || '';
+        const pmcid = item.pmcid || '';
         const fullAbs = cleanHtml(item.abstractText);
         const conclMatch = fullAbs.match(/(?:Conclusions?|Results?|Main Findings?|Interpretation)\s*:\s*(.{45,460}?\.)/i);
+        const cleanTitle = cleanHtml(item.title).replace(/\.$/, '');
 
         const jTitle = (item.journalInfo && item.journalInfo.journal && (item.journalInfo.journal.title || item.journalInfo.journal.medlineAbbreviation))
           || item.journalTitle
@@ -747,14 +835,14 @@
           kind: 'literature',
           id: pmid ? `pmid-${pmid}` : `epmc-${item.id}`,
           pmid: pmid,
-          pmcid: item.pmcid || '',
+          pmcid: pmcid,
           doi: item.doi || '',
           citedBy: Number(item.citedByCount || 0),
           isOpenAccess: item.isOpenAccess === 'Y',
           statusBadge: activeMode === 'preprints'
             ? `Preprint • ${item.firstPublicationDate || epubYear || CURRENT_YEAR}`
             : `Epub ${item.firstPublicationDate || printYear || 'Published'}`,
-          title: cleanHtml(item.title).replace(/\.$/, ''),
+          title: cleanTitle,
           subtitle: `${jTitle}${yearLabel ? ' • ' + yearLabel : ''}`,
           authors: item.authorString || '',
           fullText: fullAbs || 'Abstract indexed. Open PubMed or Free Full Text below to read the complete study.',
@@ -763,14 +851,15 @@
             ? `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(pmid)}/`
             : (item.doi ? `https://doi.org/${encodeURIComponent(item.doi)}` : `https://europepmc.org/article/${encodeURIComponent(item.source || 'MED')}/${encodeURIComponent(item.id)}`),
           primaryLabel: pmid ? 'PubMed ↗' : 'View Record ↗',
-          freeUrl: item.pmcid
-            ? `https://europepmc.org/article/PMC/${encodeURIComponent(item.pmcid)}`
-            : (item.isOpenAccess === 'Y' && item.doi ? `https://doi.org/${encodeURIComponent(item.doi)}` : '')
+          freeUrl: pmcid
+            ? `https://europepmc.org/article/PMC/${encodeURIComponent(pmcid)}`
+            : (item.isOpenAccess === 'Y' && item.doi ? `https://doi.org/${encodeURIComponent(item.doi)}` : ''),
+          scholarPdfUrl: `https://www.semanticscholar.org/search?q=${encodeURIComponent(cleanTitle)}`
         };
       });
 
       studies = append ? [...studies, ...mapped] : mapped;
-      if (!append) localStorage.setItem('obgyn_global_cache_v4', JSON.stringify(studies));
+      if (!append) localStorage.setItem('obgyn_global_cache_v5', JSON.stringify(studies));
 
       const hasMore = newCursor && newCursor !== cursor && studies.length < hitCount;
       nextToken = newCursor;
@@ -807,6 +896,7 @@
         const pmcObj = (it.articleids || []).find(a => a.idtype === 'pmc');
         const doiObj = (it.articleids || []).find(a => a.idtype === 'doi');
         const epubDate = (it.epubdate || it.pubdate || '').trim();
+        const cleanTitle = cleanHtml(it.title || `PubMed Study ${pmid}`).replace(/\.$/, '');
 
         return {
           kind: 'literature',
@@ -817,18 +907,19 @@
           citedBy: 0,
           isOpenAccess: Boolean(pmcObj),
           statusBadge: epubDate || 'PubMed Indexed',
-          title: cleanHtml(it.title || `PubMed Study ${pmid}`).replace(/\.$/, ''),
+          title: cleanTitle,
           subtitle: `${it.fulljournalname || it.source || 'PubMed Journal'}${it.pubdate ? ' • ' + it.pubdate : ''}`,
           authors: authors,
-          fullText: 'Indexed directly via NCBI PubMed. Tap PubMed ↗ or Free PDF/Text ↗ below to view the complete abstract and clinical endpoints.',
+          fullText: 'Indexed directly via NCBI PubMed. Tap PubMed ↗ or Read Full Paper below to inspect complete clinical endpoints.',
           highlight: '',
           primaryUrl: `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(pmid)}/`,
           primaryLabel: 'PubMed ↗',
-          freeUrl: pmcObj ? `https://pmc.ncbi.nlm.nih.gov/articles/${encodeURIComponent(pmcObj.value)}/` : ''
+          freeUrl: pmcObj ? `https://pmc.ncbi.nlm.nih.gov/articles/${encodeURIComponent(pmcObj.value)}/` : '',
+          scholarPdfUrl: `https://www.semanticscholar.org/search?q=${encodeURIComponent(cleanTitle)}`
         };
       });
 
-      localStorage.setItem('obgyn_global_cache_v4', JSON.stringify(studies));
+      localStorage.setItem('obgyn_global_cache_v5', JSON.stringify(studies));
       document.getElementById('loadMoreWrap').style.display = 'none';
       renderList(`NCBI PubMed Live • ${total.toLocaleString()} studies found`);
     } catch (backupErr) {
@@ -878,6 +969,7 @@
           kind: 'registry',
           id: `nct-${nctId}`,
           pmid: nctId,
+          pmcid: '',
           citedBy: 0,
           isOpenAccess: Boolean(st.hasResults),
           isRecruiting: activeMode === 'ongoing',
@@ -888,8 +980,9 @@
           highlight: interventions ? `Interventions / Protocol: ${interventions}` : '',
           fullText: (descMod.briefSummary || 'Clinical trial protocol registered on ClinicalTrials.gov.').replace(/\\([<>])/g, '$1'),
           primaryUrl: `https://clinicaltrials.gov/study/${encodeURIComponent(nctId)}`,
-          primaryLabel: 'Trial Protocol ↗',
-          freeUrl: st.hasResults ? `https://clinicaltrials.gov/study/${encodeURIComponent(nctId)}?tab=results` : ''
+          primaryLabel: 'Full Protocol ↗',
+          freeUrl: st.hasResults ? `https://clinicaltrials.gov/study/${encodeURIComponent(nctId)}?tab=results` : '',
+          scholarPdfUrl: ''
         };
       });
 
@@ -906,8 +999,64 @@
     }
   }
 
+  async function openFullReader(pmcid, title) {
+    const modal = document.getElementById('readerModal');
+    const body = document.getElementById('readerBody');
+    modal.classList.add('open');
+    body.innerHTML = `<p>Loading complete open-access manuscript (${esc(pmcid)})...</p>`;
+
+    try {
+      const xmlText = await fetchWithTimeout(
+        `https://www.ebi.ac.uk/europepmc/webservices/rest/${encodeURIComponent(pmcid)}/fullTextXML`,
+        10000,
+        true
+      );
+      const xmlDoc = new DOMParser().parseFromString(xmlText, 'text/xml');
+      const sections = Array.from(xmlDoc.querySelectorAll('body > sec'));
+
+      if (!sections.length) {
+        body.innerHTML = `
+          <h2>${esc(title)}</h2>
+          <p>Structured XML sections are not available for this article. Open the full publisher/PMC page directly below:</p>
+          <p><a class="btn btn-full" href="https://europepmc.org/article/PMC/${encodeURIComponent(pmcid)}" target="_blank" rel="noopener">Open Full Article on PMC ↗</a></p>
+        `;
+        return;
+      }
+
+      const htmlParts = [`<h2>${esc(title)}</h2>`];
+      sections.forEach(sec => {
+        const headingEl = sec.querySelector(':scope > title');
+        const heading = headingEl ? headingEl.textContent.trim() : '';
+        if (heading) htmlParts.push(`<h3>${esc(heading)}</h3>`);
+
+        const paras = Array.from(sec.querySelectorAll('p'));
+        paras.forEach(p => {
+          const txt = p.textContent.replace(/\s+/g, ' ').trim();
+          if (txt) htmlParts.push(`<p>${esc(txt)}</p>`);
+        });
+      });
+
+      htmlParts.push(`
+        <p style="margin-top:18px;">
+          <a class="btn btn-pub" href="https://europepmc.org/article/PMC/${encodeURIComponent(pmcid)}" target="_blank" rel="noopener">View Tables, Figures &amp; PDF on PMC ↗</a>
+        </p>
+      `);
+      body.innerHTML = htmlParts.join('');
+    } catch (err) {
+      body.innerHTML = `
+        <h2>${esc(title)}</h2>
+        <p>Unable to load inline XML right now. Tap below to read the complete article on PubMed Central:</p>
+        <p><a class="btn btn-full" href="https://europepmc.org/article/PMC/${encodeURIComponent(pmcid)}" target="_blank" rel="noopener">Open Full Article on PMC ↗</a></p>
+      `;
+    }
+  }
+
+  function closeReader() {
+    document.getElementById('readerModal').classList.remove('open');
+  }
+
   function handleFetchError(append) {
-    const cached = JSON.parse(localStorage.getItem('obgyn_global_cache_v4') || '[]');
+    const cached = JSON.parse(localStorage.getItem('obgyn_global_cache_v5') || '[]');
     if (cached.length && !append) {
       studies = cached;
       renderList(`Offline cache • Showing ${cached.length} studies`);
@@ -938,12 +1087,18 @@
         ? (s.isRecruiting ? 'b-recruiting' : 'b-completed')
         : 'b-date';
 
+      const accessBadge = s.kind === 'registry'
+        ? (s.isOpenAccess ? `<span class="badge b-oa">Results Posted</span>` : '')
+        : (s.isOpenAccess
+            ? `<span class="badge b-oa">Free Full Text</span>`
+            : `<span class="badge b-paywall">Abstract Indexed (Journal Paywall)</span>`);
+
       return `
         <article class="card" id="${esc(s.id)}">
           <div class="badges">
             <span class="badge ${badgeClass}">${esc(s.statusBadge)}</span>
             ${s.citedBy > 0 ? `<span class="badge b-cited">Cited: ${s.citedBy}</span>` : ''}
-            ${s.isOpenAccess ? `<span class="badge b-oa">${s.kind === 'registry' ? 'Results Posted' : 'Free Full Text'}</span>` : ''}
+            ${accessBadge}
             ${s.pmid ? `<span class="badge b-id">${esc(s.pmid)}</span>` : ''}
           </div>
 
@@ -961,12 +1116,14 @@
           <div class="abs-box">
             <span class="lbl">${s.kind === 'registry' ? 'Protocol Summary' : 'Abstract'}</span>
             <span id="abs-${idx}">${esc(shortTxt)}</span>
-            ${canExpand ? `<br><button class="toggle-abs" onclick="toggleAbs(${idx})">Read full text ▾</button>` : ''}
+            ${canExpand ? `<br><button class="toggle-abs" onclick="toggleAbs(${idx})">Read full abstract ▾</button>` : ''}
           </div>
 
           <div class="actions">
+            ${s.pmcid ? `<button class="btn btn-full" onclick="openFullReader('${esc(s.pmcid)}', '${esc(s.title)}')">Read Full Paper</button>` : ''}
             <a class="btn btn-pub" href="${s.primaryUrl}" target="_blank" rel="noopener">${s.primaryLabel}</a>
-            ${s.freeUrl ? `<a class="btn btn-pub" href="${s.freeUrl}" target="_blank" rel="noopener">${s.kind === 'registry' ? 'Results ↗' : 'Free PDF/Text ↗'}</a>` : ''}
+            ${!s.pmcid && s.freeUrl ? `<a class="btn btn-pub" href="${s.freeUrl}" target="_blank" rel="noopener">${s.kind === 'registry' ? 'Results ↗' : 'Free Text ↗'}</a>` : ''}
+            ${!s.isOpenAccess && s.scholarPdfUrl ? `<a class="btn btn-pub" href="${s.scholarPdfUrl}" target="_blank" rel="noopener">Find Free PDF ↗</a>` : ''}
             <button class="btn btn-save ${isSaved ? 'saved' : ''}" onclick="toggleSave('${esc(s.id)}')">${isSaved ? '★ Saved' : '☆ Save'}</button>
             <button class="btn btn-wa" onclick="shareWA('${esc(s.id)}')">Share</button>
           </div>
@@ -981,7 +1138,7 @@
     const btn = el.parentElement.querySelector('.toggle-abs');
     if (btn.dataset.open === '1') {
       el.textContent = s.fullText.slice(0, 280).trim() + '...';
-      btn.textContent = 'Read full text ▾';
+      btn.textContent = 'Read full abstract ▾';
       btn.dataset.open = '0';
     } else {
       el.textContent = s.fullText;
@@ -1004,7 +1161,7 @@
       const found = studies.find(x => x.id === id);
       if (found) savedList.unshift(found);
     }
-    localStorage.setItem('obgyn_global_saved_v4', JSON.stringify(savedList));
+    localStorage.setItem('obgyn_global_saved_v5', JSON.stringify(savedList));
     if (activeSpec === 'saved') {
       studies = savedList;
       renderList(`Showing ${savedList.length} saved studies`);
