@@ -402,6 +402,17 @@
       color: var(--muted);
       font-size: 13.5px;
     }
+    .retry-btn {
+      margin-top: 12px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
     footer {
       text-align: center;
       font-size: 11.5px;
@@ -467,7 +478,7 @@
   </div>
 
   <div class="status-bar">
-    <span id="statusText">Loading global clinical trials...</span>
+    <span id="statusText">Connecting to live medical databases...</span>
     <button class="reset-btn" id="resetBtn" style="display:none;">Reset Filters</button>
   </div>
 
@@ -484,6 +495,8 @@
 
 <script>
   const CURRENT_YEAR = new Date().getFullYear();
+  document.querySelector('#yearSelect option[value="ALL"]').textContent = `Years: All (1980–${CURRENT_YEAR})`;
+  document.querySelector('#yearSelect option[value="LATEST"]').textContent = `Years: ${CURRENT_YEAR - 1}–${CURRENT_YEAR}`;
 
   const SPECIALTIES = [
     {
@@ -540,7 +553,7 @@
   let activeSpec = 'all';
   let studies = [];
   let nextToken = '';
-  let savedList = JSON.parse(localStorage.getItem('obgyn_global_saved_v3') || '[]');
+  let savedList = JSON.parse(localStorage.getItem('obgyn_global_saved_v4') || '[]');
 
   const esc = (s) => String(s || '')
     .replace(/&/g, '&amp;')
@@ -560,6 +573,20 @@
       .replace(/\s+/g, ' ')
       .trim();
   };
+
+  async function fetchWithTimeout(url, ms = 8500) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    } catch (err) {
+      clearTimeout(timer);
+      throw err;
+    }
+  }
 
   function getActiveTopicKeyword() {
     const typed = document.getElementById('searchInput').value.trim();
@@ -683,18 +710,16 @@
     }
 
     if (accessVal === 'FREE') parts.push('OPEN_ACCESS:Y');
-    if (yearVal === 'LATEST') parts.push(`FIRST_PDATE:[2025-01-01 TO ${CURRENT_YEAR}-12-31]`);
-    else if (yearVal === '5Y') parts.push(`FIRST_PDATE:[2021-01-01 TO ${CURRENT_YEAR}-12-31]`);
+    if (yearVal === 'LATEST') parts.push(`FIRST_PDATE:[${CURRENT_YEAR - 1}-01-01 TO ${CURRENT_YEAR}-12-31]`);
+    else if (yearVal === '5Y') parts.push(`FIRST_PDATE:[${CURRENT_YEAR - 5}-01-01 TO ${CURRENT_YEAR}-12-31]`);
     else if (yearVal === 'CLASSIC') parts.push('PUB_YEAR:[1980 TO 2020]');
 
     const cursor = append && nextToken ? nextToken : '*';
     const sortParam = sortVal === 'RELEVANCE' ? '' : `&sort=${encodeURIComponent(sortVal)}`;
-    const url = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(parts.join(' AND '))}&format=json&resultType=core${sortParam}&cursorMark=${encodeURIComponent(cursor)}&pageSize=15`;
+    const url = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(parts.join(' AND '))}&format=json&resultType=core${sortParam}&cursorMark=${encodeURIComponent(cursor)}&pageSize=10`;
 
     try {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error('Europe PMC error');
-      const data = await res.json();
+      const data = await fetchWithTimeout(url, 8500);
       const hitCount = data.hitCount || 0;
       const items = (data.resultList && data.resultList.result) || [];
       const newCursor = data.nextCursorMark || '';
@@ -745,7 +770,7 @@
       });
 
       studies = append ? [...studies, ...mapped] : mapped;
-      if (!append) localStorage.setItem('obgyn_global_cache_v3', JSON.stringify(studies));
+      if (!append) localStorage.setItem('obgyn_global_cache_v4', JSON.stringify(studies));
 
       const hasMore = newCursor && newCursor !== cursor && studies.length < hitCount;
       nextToken = newCursor;
@@ -755,7 +780,59 @@
       const sourceName = activeMode === 'preprints' ? 'Latest Preprints' : 'PubMed & PMC';
       renderList(`${sourceName} • ${hitCount.toLocaleString()} studies found`);
     } catch (e) {
-      handleFetchError(append);
+      if (!append) {
+        await fetchPubMedBackup(userQ, spec);
+      } else {
+        document.getElementById('loadMoreBtn').textContent = 'Tap to Retry Loading More';
+      }
+    }
+  }
+
+  async function fetchPubMedBackup(userQ, spec) {
+    try {
+      const term = (userQ || spec.simple) + ' AND (Clinical Trial[pt] OR Randomized Controlled Trial[pt] OR Meta-Analysis[pt] OR Systematic Review[pt])';
+      const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=${encodeURIComponent(term)}&retmode=json&retmax=10&sort=pub_date`;
+      const sData = await fetchWithTimeout(searchUrl, 8500);
+      const ids = (sData.esearchresult && sData.esearchresult.idlist) || [];
+      const total = Number((sData.esearchresult && sData.esearchresult.count) || ids.length);
+      if (!ids.length) throw new Error('No backup IDs');
+
+      const sumUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=${ids.join(',')}&retmode=json`;
+      const sumData = await fetchWithTimeout(sumUrl, 8500);
+      const resultObj = sumData.result || {};
+
+      studies = ids.map(pmid => {
+        const it = resultObj[pmid] || {};
+        const authors = (it.authors || []).map(a => a.name).join(', ');
+        const pmcObj = (it.articleids || []).find(a => a.idtype === 'pmc');
+        const doiObj = (it.articleids || []).find(a => a.idtype === 'doi');
+        const epubDate = (it.epubdate || it.pubdate || '').trim();
+
+        return {
+          kind: 'literature',
+          id: `pmid-${pmid}`,
+          pmid: pmid,
+          pmcid: pmcObj ? pmcObj.value : '',
+          doi: doiObj ? doiObj.value : '',
+          citedBy: 0,
+          isOpenAccess: Boolean(pmcObj),
+          statusBadge: epubDate || 'PubMed Indexed',
+          title: cleanHtml(it.title || `PubMed Study ${pmid}`).replace(/\.$/, ''),
+          subtitle: `${it.fulljournalname || it.source || 'PubMed Journal'}${it.pubdate ? ' • ' + it.pubdate : ''}`,
+          authors: authors,
+          fullText: 'Indexed directly via NCBI PubMed. Tap PubMed ↗ or Free PDF/Text ↗ below to view the complete abstract and clinical endpoints.',
+          highlight: '',
+          primaryUrl: `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(pmid)}/`,
+          primaryLabel: 'PubMed ↗',
+          freeUrl: pmcObj ? `https://pmc.ncbi.nlm.nih.gov/articles/${encodeURIComponent(pmcObj.value)}/` : ''
+        };
+      });
+
+      localStorage.setItem('obgyn_global_cache_v4', JSON.stringify(studies));
+      document.getElementById('loadMoreWrap').style.display = 'none';
+      renderList(`NCBI PubMed Live • ${total.toLocaleString()} studies found`);
+    } catch (backupErr) {
+      handleFetchError(false);
     }
   }
 
@@ -767,15 +844,13 @@
       ? 'RECRUITING,NOT_YET_RECRUITING,ACTIVE_NOT_RECRUITING'
       : 'COMPLETED';
 
-    let url = `https://clinicaltrials.gov/api/v2/studies?query.term=${encodeURIComponent(term)}&filter.overallStatus=${encodeURIComponent(statusFilter)}&sort=LastUpdatePostDate:desc&pageSize=15&countTotal=true`;
+    let url = `https://clinicaltrials.gov/api/v2/studies?query.term=${encodeURIComponent(term)}&filter.overallStatus=${encodeURIComponent(statusFilter)}&sort=LastUpdatePostDate:desc&pageSize=10&countTotal=true`;
     if (append && nextToken) {
       url += `&pageToken=${encodeURIComponent(nextToken)}`;
     }
 
     try {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error('ClinicalTrials.gov error');
-      const data = await res.json();
+      const data = await fetchWithTimeout(url, 8500);
       const total = data.totalCount || 0;
       const items = data.studies || [];
       nextToken = data.nextPageToken || '';
@@ -832,13 +907,18 @@
   }
 
   function handleFetchError(append) {
-    const cached = JSON.parse(localStorage.getItem('obgyn_global_cache_v3') || '[]');
+    const cached = JSON.parse(localStorage.getItem('obgyn_global_cache_v4') || '[]');
     if (cached.length && !append) {
       studies = cached;
       renderList(`Offline cache • Showing ${cached.length} studies`);
     } else {
-      document.getElementById('cardsList').innerHTML =
-        '<div class="empty">Unable to connect to live trial server. Please check internet connection and tap Search again.</div>';
+      document.getElementById('statusText').textContent = 'Connection timed out';
+      document.getElementById('cardsList').innerHTML = `
+        <div class="empty">
+          The medical database server took too long to respond.<br>
+          <button class="retry-btn" onclick="runSearch(false)">Tap to Retry</button>
+        </div>
+      `;
     }
   }
 
@@ -924,7 +1004,7 @@
       const found = studies.find(x => x.id === id);
       if (found) savedList.unshift(found);
     }
-    localStorage.setItem('obgyn_global_saved_v3', JSON.stringify(savedList));
+    localStorage.setItem('obgyn_global_saved_v4', JSON.stringify(savedList));
     if (activeSpec === 'saved') {
       studies = savedList;
       renderList(`Showing ${savedList.length} saved studies`);
