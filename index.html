@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OB/GYN, Infertility & IVF Clinical Trials Radar</title>
+  <title>Global OB/GYN, Infertility & IVF Clinical Trials Hub</title>
   <style>
     :root {
       --primary: #0f4c81;
@@ -27,11 +27,11 @@
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 15px 15px 16px;
+      padding: 14px 15px 15px;
       position: sticky;
       top: 0;
       z-index: 30;
-      box-shadow: 0 2px 12px rgba(8, 47, 82, 0.18);
+      box-shadow: 0 2px 12px rgba(8, 47, 82, 0.2);
     }
     .top-bar {
       display: flex;
@@ -40,7 +40,7 @@
       margin-bottom: 3px;
     }
     .eyebrow {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.9px;
       text-transform: uppercase;
@@ -65,7 +65,7 @@
       background: #34d399;
     }
     header h1 {
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 700;
       margin-bottom: 10px;
     }
@@ -113,9 +113,78 @@
       cursor: pointer;
     }
     .container {
-      max-width: 780px;
+      max-width: 800px;
       margin: 0 auto;
       padding: 12px 13px 0;
+    }
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .mode-btn {
+      padding: 8px 4px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      line-height: 1.25;
+    }
+    .mode-btn.active {
+      background: var(--primary-dark);
+      color: #fff;
+      border-color: var(--primary-dark);
+    }
+    .portal-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .portal-toggle {
+      width: 100%;
+      background: #f8fafc;
+      border: none;
+      padding: 10px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .portal-grid {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      padding: 11px;
+      border-top: 1px solid var(--border);
+    }
+    .portal-grid.open { display: grid; }
+    .portal-link {
+      display: flex;
+      flex-direction: column;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .portal-link strong {
+      font-size: 12px;
+      color: var(--primary);
+    }
+    .portal-link span {
+      font-size: 10.5px;
+      color: var(--muted);
     }
     .chips {
       display: flex;
@@ -128,12 +197,12 @@
     .chips::-webkit-scrollbar { display: none; }
     .chip {
       white-space: nowrap;
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: 20px;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -150,12 +219,12 @@
     }
     select {
       width: 100%;
-      padding: 8px 8px;
+      padding: 8px 7px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       outline: none;
     }
@@ -188,19 +257,21 @@
     .badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
       margin-bottom: 8px;
     }
     .badge {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       padding: 2.5px 8px;
       border-radius: 6px;
     }
     .b-date { background: #ecfdf5; color: #047857; }
+    .b-recruiting { background: #dcfce7; color: #15803d; }
+    .b-completed { background: #e0e7ff; color: #3730a3; }
     .b-cited { background: #fef3c7; color: #92400e; }
     .b-oa { background: #e0f2fe; color: #0369a1; }
-    .b-pmid { background: #f1f5f9; color: #475569; }
+    .b-id { background: #f1f5f9; color: #475569; }
     .title {
       font-size: 15.5px;
       font-weight: 700;
@@ -211,12 +282,12 @@
     .meta {
       font-size: 12px;
       color: var(--muted);
-      margin-bottom: 9px;
+      margin-bottom: 8px;
     }
     .authors {
       font-size: 11.5px;
       color: #475569;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
     .highlight-box {
       background: #f0fdfa;
@@ -266,7 +337,7 @@
       text-align: center;
       padding: 8px 6px;
       border-radius: 8px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
@@ -325,7 +396,7 @@
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 30px 16px;
+      padding: 28px 16px;
       text-align: center;
       color: var(--muted);
       font-size: 13.5px;
@@ -343,13 +414,13 @@
 
 <header>
   <div class="top-bar">
-    <span class="eyebrow">Women's Health &amp; Reproductive Medicine</span>
-    <span class="live-badge"><span class="dot"></span>PUBMED / PMC LIVE</span>
+    <span class="eyebrow">Global OB/GYN, Infertility &amp; IVF Research</span>
+    <span class="live-badge"><span class="dot"></span>ALL DATABASES LIVE</span>
   </div>
-  <h1>OB/GYN, Infertility &amp; IVF Trials Radar</h1>
+  <h1>Clinical Trials &amp; Free Full-Text Radar</h1>
   <form class="search-row" id="searchForm">
     <div class="input-wrap">
-      <input type="search" id="searchInput" placeholder="Search IVF, PCOS, RPL, letrozole, AMH, PMID..." />
+      <input type="search" id="searchInput" placeholder="Search IVF, PCOS, RPL, letrozole, endometriosis..." />
       <button type="button" id="clearBtn" aria-label="Clear">✕</button>
     </div>
     <button type="submit" id="searchBtn">Search</button>
@@ -357,13 +428,37 @@
 </header>
 
 <div class="container">
+  <!-- 4 Live Database Modes -->
+  <div class="mode-tabs">
+    <button class="mode-btn active" data-mode="published" onclick="setMode('published')">Published<br>Trials &amp; PMC</button>
+    <button class="mode-btn" data-mode="ongoing" onclick="setMode('ongoing')">Ongoing<br>Trials (Live)</button>
+    <button class="mode-btn" data-mode="completed" onclick="setMode('completed')">Completed<br>Registry</button>
+    <button class="mode-btn" data-mode="preprints" onclick="setMode('preprints')">Latest<br>Preprints</button>
+  </div>
+
+  <!-- 12 External Registries & Top OB/GYN Journals Launcher -->
+  <div class="portal-box">
+    <button type="button" class="portal-toggle" id="portalToggleBtn">
+      <span>Search Across All 12 Global Registries &amp; Top OB/GYN Journals ↗</span>
+      <span id="portalArrow">▾</span>
+    </button>
+    <div class="portal-grid" id="portalGrid"></div>
+  </div>
+
+  <!-- Specialty Chips -->
   <div class="chips" id="topicChips"></div>
 
-  <div class="controls-grid">
+  <!-- Filters (Shown for Published & Preprint Modes) -->
+  <div class="controls-grid" id="pubControls">
     <select id="sortSelect" aria-label="Sort studies">
       <option value="P_PDATE_D desc">Sort: Newest First</option>
       <option value="CITED desc">Sort: Most Cited (Classic)</option>
       <option value="RELEVANCE">Sort: Best Match</option>
+    </select>
+
+    <select id="accessSelect" aria-label="Full text access">
+      <option value="ALL">Access: All Papers</option>
+      <option value="FREE">Access: Free Full Text Only</option>
     </select>
 
     <select id="yearSelect" aria-label="Filter by year">
@@ -372,17 +467,10 @@
       <option value="5Y">Years: Last 5 Years</option>
       <option value="CLASSIC">Years: Pre-2020 (Classic)</option>
     </select>
-
-    <select id="typeSelect" aria-label="Study type">
-      <option value="TRIALS">Type: Trials &amp; Reviews</option>
-      <option value="RCT">Type: RCTs Only</option>
-      <option value="META">Type: Meta-Analyses</option>
-      <option value="ALL">Type: All Publications</option>
-    </select>
   </div>
 
   <div class="status-bar">
-    <span id="statusText">Loading clinical trials...</span>
+    <span id="statusText">Loading global clinical trials...</span>
     <button class="reset-btn" id="resetBtn" style="display:none;">Reset Filters</button>
   </div>
 
@@ -394,7 +482,7 @@
 </div>
 
 <footer>
-  Real-time peer-reviewed literature search via Europe PMC &amp; PubMed • Clinical utility by Meditrue Pharmaceuticals
+  Aggregating PubMed, MEDLINE, PubMed Central, ClinicalTrials.gov &amp; medRxiv • Free Physician Portal by Meditrue Pharmaceuticals
 </footer>
 
 <script>
@@ -402,50 +490,58 @@
     {
       id: 'all',
       label: 'All OB/GYN & IVF',
+      simple: 'in vitro fertilization OR infertility OR polycystic ovary syndrome OR pregnancy',
       query: '("in vitro fertilization" OR IVF OR infertility OR "polycystic ovary syndrome" OR "recurrent pregnancy loss" OR endometriosis OR preeclampsia OR "antenatal care")'
     },
     {
       id: 'ivf',
       label: 'IVF & ART',
+      simple: 'IVF OR ICSI OR embryo transfer OR ovarian stimulation',
       query: '("in vitro fertilization" OR IVF OR ICSI OR "embryo transfer" OR "ovarian stimulation" OR "poor ovarian response" OR "luteal phase support")'
     },
     {
       id: 'pcos',
       label: 'PCOS & Ovulation',
+      simple: 'polycystic ovary syndrome OR PCOS OR ovulation induction',
       query: '("polycystic ovary syndrome" OR PCOS OR "ovulation induction" OR letrozole OR "myo-inositol" OR "anti-mullerian hormone")'
     },
     {
       id: 'rpl',
-      label: 'Recurrent Loss & Implantation',
+      label: 'Recurrent Loss & RIF',
+      simple: 'recurrent pregnancy loss OR recurrent miscarriage OR implantation failure',
       query: '("recurrent pregnancy loss" OR "recurrent miscarriage" OR "recurrent implantation failure" OR thrombophilia OR homocysteine)'
     },
     {
       id: 'endo',
-      label: 'Endometriosis & Adenomyosis',
+      label: 'Endometriosis',
+      simple: 'endometriosis OR adenomyosis OR endometrioma',
       query: '(endometriosis OR adenomyosis OR endometrioma OR dienogest)'
     },
     {
       id: 'anc',
-      label: 'High-Risk Pregnancy & ANC',
+      label: 'High-Risk Pregnancy',
+      simple: 'preeclampsia OR gestational diabetes OR maternal anemia OR preterm birth',
       query: '(preeclampsia OR "gestational diabetes" OR "fetal growth restriction" OR "maternal anemia" OR "preterm birth" OR "neural tube")'
     },
     {
       id: 'male',
       label: 'Male Infertility',
+      simple: 'male infertility OR sperm DNA fragmentation OR oligoasthenoteratozoospermia',
       query: '("male infertility" OR "sperm DNA fragmentation" OR oligoasthenoteratozoospermia OR azoospermia OR varicocele)'
     },
     {
       id: 'saved',
       label: 'Saved ★',
+      simple: '',
       query: ''
     }
   ];
 
+  let activeMode = 'published'; // published | ongoing | completed | preprints
   let activeSpec = 'all';
   let studies = [];
-  let nextCursor = '*';
-  let lastQueryBuilt = '';
-  let savedList = JSON.parse(localStorage.getItem('obgyn_radar_saved_v1') || '[]');
+  let nextToken = '';
+  let savedList = JSON.parse(localStorage.getItem('obgyn_global_saved_v2') || '[]');
 
   const esc = (s) => String(s || '')
     .replace(/&/g, '&amp;')
@@ -460,6 +556,47 @@
     return (d.textContent || d.innerText || '').replace(/\s+/g, ' ').trim();
   };
 
+  function getActiveTopicKeyword() {
+    const typed = document.getElementById('searchInput').value.trim();
+    if (typed) return typed;
+    const map = {
+      all: 'gynecology infertility IVF',
+      ivf: 'in vitro fertilization IVF',
+      pcos: 'polycystic ovary syndrome PCOS',
+      rpl: 'recurrent pregnancy loss',
+      endo: 'endometriosis adenomyosis',
+      anc: 'preeclampsia pregnancy',
+      male: 'male infertility sperm',
+      saved: 'gynecology infertility'
+    };
+    return map[activeSpec] || 'gynecology infertility';
+  }
+
+  function renderPortals() {
+    const kw = encodeURIComponent(getActiveTopicKeyword());
+    const portals = [
+      { name: 'CTRI (India Registry)', desc: 'Indian ongoing & completed trials', url: 'https://ctri.nic.in/Clinicaltrials/advancesearchmain.php' },
+      { name: 'WHO ICTRP Network', desc: '17+ national trial registries worldwide', url: 'https://trialsearch.who.int/' },
+      { name: 'Cochrane Library', desc: 'Gold-standard systematic reviews', url: `https://www.cochranelibrary.com/search?q=${kw}` },
+      { name: 'PubMed Central (PMC)', desc: '100% free full-text articles', url: `https://pmc.ncbi.nlm.nih.gov/?term=${kw}` },
+      { name: 'Human Reproduction', desc: 'ESHRE flagship fertility journal', url: `https://academic.oup.com/humrep/search-results?q=${kw}` },
+      { name: 'Human Reprod Update', desc: 'Top-impact ESHRE reviews', url: `https://academic.oup.com/humupd/search-results?q=${kw}` },
+      { name: 'Fertility and Sterility', desc: 'ASRM official reproductive journal', url: `https://www.fertstert.org/action/doSearch?AllField=${kw}` },
+      { name: 'AJOG (Grey Journal)', desc: 'American Journal of OB/GYN', url: `https://www.ajog.org/action/doSearch?AllField=${kw}` },
+      { name: 'BJOG (RCOG)', desc: 'Royal College OB/GYN journal', url: `https://obgyn.onlinelibrary.wiley.com/action/doSearch?AllField=${kw}` },
+      { name: 'ACOG Green Journal', desc: 'Obstetrics & Gynecology', url: `https://journals.lww.com/greenjournal/pages/results.aspx?txtKeywords=${kw}` },
+      { name: 'FOGSI / JOGI (India)', desc: 'Journal of OB/GYN of India', url: `https://link.springer.com/search?dc.title=${kw}&facet-journal-id=13224` },
+      { name: 'Semantic Scholar', desc: 'AI citation & full-text finder', url: `https://www.semanticscholar.org/search?q=${kw}` }
+    ];
+
+    document.getElementById('portalGrid').innerHTML = portals.map(p => `
+      <a class="portal-link" href="${p.url}" target="_blank" rel="noopener">
+        <strong>${esc(p.name)} ↗</strong>
+        <span>${esc(p.desc)}</span>
+      </a>
+    `).join('');
+  }
+
   function renderChips() {
     document.getElementById('topicChips').innerHTML = SPECIALTIES.map(sp => `
       <button class="chip ${activeSpec === sp.id ? 'active' : ''}"
@@ -471,43 +608,31 @@
     document.getElementById('loadMoreWrap').style.display = 'none';
     document.getElementById('cardsList').innerHTML = [1, 2, 3].map(() => `
       <div class="skel">
-        <div class="skel-bar" style="width:42%"></div>
+        <div class="skel-bar" style="width:45%"></div>
         <div class="skel-bar" style="width:94%;height:16px"></div>
-        <div class="skel-bar" style="width:72%"></div>
+        <div class="skel-bar" style="width:74%"></div>
         <div class="skel-bar" style="width:100%;height:56px"></div>
       </div>
     `).join('');
   }
 
-  function buildQuery() {
-    const userQ = document.getElementById('searchInput').value.trim();
-    const spec = SPECIALTIES.find(s => s.id === activeSpec) || SPECIALTIES[0];
-    const yearVal = document.getElementById('yearSelect').value;
-    const typeVal = document.getElementById('typeSelect').value;
-
-    let parts = [];
-    if (userQ) {
-      parts.push(`(${userQ})`);
-    } else {
-      parts.push(spec.query);
+  function setMode(mode) {
+    activeMode = mode;
+    document.querySelectorAll('.mode-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.mode === mode);
+    });
+    document.getElementById('pubControls').style.display =
+      (mode === 'published' || mode === 'preprints') ? 'grid' : 'none';
+    if (activeSpec === 'saved') {
+      activeSpec = 'all';
+      renderChips();
     }
-
-    if (yearVal === 'LATEST') parts.push('PUB_YEAR:[2025 TO 2026]');
-    else if (yearVal === '5Y') parts.push('PUB_YEAR:[2021 TO 2026]');
-    else if (yearVal === 'CLASSIC') parts.push('PUB_YEAR:[1980 TO 2020]');
-
-    if (typeVal === 'TRIALS') {
-      parts.push('(PUB_TYPE:"Clinical Trial" OR PUB_TYPE:"Randomized Controlled Trial" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Multicenter Study")');
-    } else if (typeVal === 'RCT') {
-      parts.push('PUB_TYPE:"Randomized Controlled Trial"');
-    } else if (typeVal === 'META') {
-      parts.push('(PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Systematic Review")');
-    }
-
-    return parts.join(' AND ');
+    runSearch(false);
   }
 
   async function runSearch(append = false) {
+    renderPortals();
+
     if (activeSpec === 'saved') {
       studies = savedList;
       document.getElementById('loadMoreWrap').style.display = 'none';
@@ -515,31 +640,55 @@
       return;
     }
 
+    const isFiltered = activeSpec !== 'all' ||
+      document.getElementById('searchInput').value.trim() !== '' ||
+      document.getElementById('yearSelect').value !== 'ALL' ||
+      document.getElementById('accessSelect').value !== 'ALL' ||
+      document.getElementById('sortSelect').value !== 'P_PDATE_D desc';
+    document.getElementById('resetBtn').style.display = isFiltered ? 'inline' : 'none';
+
     if (!append) {
-      nextCursor = '*';
+      nextToken = '';
       studies = [];
       showSkeletons();
     } else {
       document.getElementById('loadMoreBtn').textContent = 'Loading more...';
     }
 
-    const q = buildQuery();
-    lastQueryBuilt = q;
+    if (activeMode === 'ongoing' || activeMode === 'completed') {
+      await fetchClinicalTrialsGov(append);
+    } else {
+      await fetchEuropePMC(append);
+    }
+  }
+
+  async function fetchEuropePMC(append) {
+    const userQ = document.getElementById('searchInput').value.trim();
+    const spec = SPECIALTIES.find(s => s.id === activeSpec) || SPECIALTIES[0];
+    const yearVal = document.getElementById('yearSelect').value;
+    const accessVal = document.getElementById('accessSelect').value;
     const sortVal = document.getElementById('sortSelect').value;
+
+    let parts = [userQ ? `(${userQ})` : spec.query];
+
+    if (activeMode === 'preprints') {
+      parts.push('SRC:PPR');
+    } else {
+      parts.push('(PUB_TYPE:"Clinical Trial" OR PUB_TYPE:"Randomized Controlled Trial" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Multicenter Study")');
+    }
+
+    if (accessVal === 'FREE') parts.push('OPEN_ACCESS:Y');
+    if (yearVal === 'LATEST') parts.push('PUB_YEAR:[2025 TO 2026]');
+    else if (yearVal === '5Y') parts.push('PUB_YEAR:[2021 TO 2026]');
+    else if (yearVal === 'CLASSIC') parts.push('PUB_YEAR:[1980 TO 2020]');
+
+    const cursor = append && nextToken ? nextToken : '*';
     const sortParam = sortVal === 'RELEVANCE' ? '' : `&sort=${encodeURIComponent(sortVal)}`;
-
-    const isFiltered = activeSpec !== 'all' ||
-      document.getElementById('searchInput').value.trim() !== '' ||
-      document.getElementById('yearSelect').value !== 'ALL' ||
-      document.getElementById('typeSelect').value !== 'TRIALS' ||
-      sortVal !== 'P_PDATE_D desc';
-    document.getElementById('resetBtn').style.display = isFiltered ? 'inline' : 'none';
-
-    const url = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(q)}&format=json&resultType=core${sortParam}&cursorMark=${encodeURIComponent(nextCursor)}&pageSize=15`;
+    const url = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(parts.join(' AND '))}&format=json&resultType=core${sortParam}&cursorMark=${encodeURIComponent(cursor)}&pageSize=15`;
 
     try {
       const res = await fetch(url);
-      if (!res.ok) throw new Error('API error');
+      if (!res.ok) throw new Error('Europe PMC error');
       const data = await res.json();
       const hitCount = data.hitCount || 0;
       const items = (data.resultList && data.resultList.result) || [];
@@ -550,47 +699,124 @@
         const fullAbs = cleanHtml(item.abstractText);
         const conclMatch = fullAbs.match(/(?:Conclusions?|Results?|Main Findings?|Interpretation)\s*:\s*(.{45,460}?\.)/i);
         return {
+          kind: 'literature',
           id: pmid ? `pmid-${pmid}` : `epmc-${item.id}`,
           pmid: pmid,
           pmcid: item.pmcid || '',
           doi: item.doi || '',
           citedBy: Number(item.citedByCount || 0),
           isOpenAccess: item.isOpenAccess === 'Y',
-          pubDate: item.firstPublicationDate || item.pubYear || 'Indexed',
-          pubYear: item.pubYear || '',
+          statusBadge: activeMode === 'preprints' ? 'Preprint (medRxiv/bioRxiv)' : (item.firstPublicationDate || item.pubYear || 'Published'),
           title: cleanHtml(item.title),
-          journal: `${item.journalTitle || 'Peer-Reviewed Journal'}${item.pubYear ? ' • ' + item.pubYear : ''}`,
+          subtitle: `${item.journalTitle || 'Peer-Reviewed Journal'}${item.pubYear ? ' • ' + item.pubYear : ''}`,
           authors: item.authorString || '',
-          fullAbstract: fullAbs || 'Abstract not provided by publisher. Open PubMed or Full Text link below to view the record.',
-          conclusion: conclMatch ? conclMatch[1].trim() : ''
+          fullText: fullAbs || 'Abstract indexed. Open PubMed or Free Full Text below to read the complete study.',
+          highlight: conclMatch ? conclMatch[1].trim() : '',
+          primaryUrl: pmid
+            ? `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(pmid)}/`
+            : (item.doi ? `https://doi.org/${encodeURIComponent(item.doi)}` : `https://europepmc.org/article/${encodeURIComponent(item.source || 'MED')}/${encodeURIComponent(item.id)}`),
+          primaryLabel: pmid ? 'PubMed ↗' : 'View Record ↗',
+          freeUrl: item.pmcid
+            ? `https://europepmc.org/article/PMC/${encodeURIComponent(item.pmcid)}`
+            : (item.isOpenAccess === 'Y' && item.doi ? `https://doi.org/${encodeURIComponent(item.doi)}` : '')
         };
       });
 
       studies = append ? [...studies, ...mapped] : mapped;
-      if (!append) {
-        localStorage.setItem('obgyn_radar_last_cache', JSON.stringify(studies));
-      }
+      if (!append) localStorage.setItem('obgyn_global_cache_v2', JSON.stringify(studies));
 
-      const hasMore = newCursor && newCursor !== nextCursor && studies.length < hitCount;
-      nextCursor = newCursor;
+      const hasMore = newCursor && newCursor !== cursor && studies.length < hitCount;
+      nextToken = newCursor;
       document.getElementById('loadMoreWrap').style.display = hasMore ? 'block' : 'none';
       document.getElementById('loadMoreBtn').textContent = 'Load Older / More Studies';
 
-      const userQ = document.getElementById('searchInput').value.trim();
-      const specObj = SPECIALTIES.find(s => s.id === activeSpec);
-      const label = userQ
-        ? `Found ${hitCount.toLocaleString()} studies for "${userQ}"`
-        : `${specObj.label} • ${hitCount.toLocaleString()} indexed studies`;
+      const sourceName = activeMode === 'preprints' ? 'Latest Preprints' : 'PubMed & PMC';
+      renderList(`${sourceName} • ${hitCount.toLocaleString()} studies found`);
+    } catch (e) {
+      handleFetchError(append);
+    }
+  }
+
+  async function fetchClinicalTrialsGov(append) {
+    const userQ = document.getElementById('searchInput').value.trim();
+    const spec = SPECIALTIES.find(s => s.id === activeSpec) || SPECIALTIES[0];
+    const term = userQ || spec.simple;
+    const statusFilter = activeMode === 'ongoing'
+      ? 'RECRUITING,NOT_YET_RECRUITING,ACTIVE_NOT_RECRUITING'
+      : 'COMPLETED';
+
+    let url = `https://clinicaltrials.gov/api/v2/studies?query.term=${encodeURIComponent(term)}&filter.overallStatus=${encodeURIComponent(statusFilter)}&sort=LastUpdatePostDate:desc&pageSize=15&countTotal=true`;
+    if (append && nextToken) {
+      url += `&pageToken=${encodeURIComponent(nextToken)}`;
+    }
+
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('ClinicalTrials.gov error');
+      const data = await res.json();
+      const total = data.totalCount || 0;
+      const items = data.studies || [];
+      nextToken = data.nextPageToken || '';
+
+      const mapped = items.map(st => {
+        const p = st.protocolSection || {};
+        const idMod = p.identificationModule || {};
+        const statMod = p.statusModule || {};
+        const desMod = p.designModule || {};
+        const sponMod = p.sponsorCollaboratorsModule || {};
+        const condMod = p.conditionsModule || {};
+        const armMod = p.armsInterventionsModule || {};
+        const descMod = p.descriptionModule || {};
+
+        const nctId = idMod.nctId || '';
+        const statusRaw = (statMod.overallStatus || '').replace(/_/g, ' ');
+        const lastDate = (statMod.lastUpdatePostDateStruct && statMod.lastUpdatePostDateStruct.date) || '';
+        const phases = (desMod.phases || []).join(', ');
+        const enroll = desMod.enrollmentInfo ? `n = ${desMod.enrollmentInfo.count}` : '';
+        const sponsor = (sponMod.leadSponsor && sponMod.leadSponsor.name) || '';
+        const interventions = (armMod.interventions || []).map(i => i.name).filter(Boolean).join(', ');
+        const conditions = (condMod.conditions || []).join(', ');
+
+        return {
+          kind: 'registry',
+          id: `nct-${nctId}`,
+          pmid: nctId,
+          citedBy: 0,
+          isOpenAccess: Boolean(st.hasResults),
+          isRecruiting: activeMode === 'ongoing',
+          statusBadge: `${statusRaw}${lastDate ? ' • Updated ' + lastDate : ''}`,
+          title: idMod.briefTitle || idMod.officialTitle || nctId,
+          subtitle: [sponsor, phases, enroll].filter(Boolean).join(' • '),
+          authors: conditions ? `Conditions: ${conditions}` : '',
+          highlight: interventions ? `Interventions / Protocol: ${interventions}` : '',
+          fullText: (descMod.briefSummary || 'Clinical trial protocol registered on ClinicalTrials.gov.').replace(/\\([<>])/g, '$1'),
+          primaryUrl: `https://clinicaltrials.gov/study/${encodeURIComponent(nctId)}`,
+          primaryLabel: 'Trial Protocol ↗',
+          freeUrl: st.hasResults ? `https://clinicaltrials.gov/study/${encodeURIComponent(nctId)}?tab=results` : ''
+        };
+      });
+
+      studies = append ? [...studies, ...mapped] : mapped;
+      document.getElementById('loadMoreWrap').style.display = nextToken ? 'block' : 'none';
+      document.getElementById('loadMoreBtn').textContent = 'Load More Registry Trials';
+
+      const label = activeMode === 'ongoing'
+        ? `ClinicalTrials.gov Ongoing • ${total.toLocaleString()} active/recruiting trials`
+        : `ClinicalTrials.gov Completed • ${total.toLocaleString()} completed trials`;
       renderList(label);
-    } catch (err) {
-      const cached = JSON.parse(localStorage.getItem('obgyn_radar_last_cache') || '[]');
-      if (cached.length && !append) {
-        studies = cached;
-        renderList(`Offline cache • Showing ${cached.length} studies`);
-      } else {
-        document.getElementById('cardsList').innerHTML =
-          '<div class="empty">Unable to reach PubMed right now. Please check your internet connection and tap Search again.</div>';
-      }
+    } catch (e) {
+      handleFetchError(append);
+    }
+  }
+
+  function handleFetchError(append) {
+    const cached = JSON.parse(localStorage.getItem('obgyn_global_cache_v2') || '[]');
+    if (cached.length && !append) {
+      studies = cached;
+      renderList(`Offline cache • Showing ${cached.length} studies`);
+    } else {
+      document.getElementById('cardsList').innerHTML =
+        '<div class="empty">Unable to connect to live trial server. Please check internet connection and tap Search again.</div>';
     }
   }
 
@@ -598,52 +824,47 @@
     document.getElementById('statusText').textContent = statusLabel;
     const wrap = document.getElementById('cardsList');
     if (!studies.length) {
-      wrap.innerHTML = '<div class="empty">No studies matched these filters. Try setting <strong>Type: All Publications</strong> or <strong>Years: All</strong>.</div>';
+      wrap.innerHTML = '<div class="empty">No matching trials found. Try broader keywords or use the <strong>12 Global Registries &amp; Top Journals</strong> bar above.</div>';
       return;
     }
 
     wrap.innerHTML = studies.map((s, idx) => {
       const isSaved = savedList.some(x => x.id === s.id);
-      const pubUrl = s.pmid
-        ? `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(s.pmid)}/`
-        : (s.doi ? `https://doi.org/${encodeURIComponent(s.doi)}` : '#');
-      const pmcUrl = s.pmcid
-        ? `https://europepmc.org/article/PMC/${encodeURIComponent(s.pmcid)}`
-        : '';
-      const shortAbs = s.fullAbstract.length > 290
-        ? s.fullAbstract.slice(0, 290).trim() + '...'
-        : s.fullAbstract;
-      const needsExpand = s.fullAbstract.length > 290;
+      const shortTxt = s.fullText.length > 280 ? s.fullText.slice(0, 280).trim() + '...' : s.fullText;
+      const canExpand = s.fullText.length > 280;
+      const badgeClass = s.kind === 'registry'
+        ? (s.isRecruiting ? 'b-recruiting' : 'b-completed')
+        : 'b-date';
 
       return `
         <article class="card" id="${esc(s.id)}">
           <div class="badges">
-            <span class="badge b-date">${esc(s.pubDate)}</span>
+            <span class="badge ${badgeClass}">${esc(s.statusBadge)}</span>
             ${s.citedBy > 0 ? `<span class="badge b-cited">Cited: ${s.citedBy}</span>` : ''}
-            ${s.isOpenAccess ? `<span class="badge b-oa">Free Full Text</span>` : ''}
-            ${s.pmid ? `<span class="badge b-pmid">PMID: ${esc(s.pmid)}</span>` : ''}
+            ${s.isOpenAccess ? `<span class="badge b-oa">${s.kind === 'registry' ? 'Results Posted' : 'Free Full Text'}</span>` : ''}
+            ${s.pmid ? `<span class="badge b-id">${esc(s.pmid)}</span>` : ''}
           </div>
 
           <h2 class="title">${esc(s.title)}</h2>
-          <div class="meta">${esc(s.journal)}</div>
+          <div class="meta">${esc(s.subtitle)}</div>
           ${s.authors ? `<div class="authors">${esc(s.authors)}</div>` : ''}
 
-          ${s.conclusion ? `
+          ${s.highlight ? `
             <div class="highlight-box">
-              <span class="lbl">Key Outcome / Conclusion</span>
-              ${esc(s.conclusion)}
+              <span class="lbl">${s.kind === 'registry' ? 'Study Arms & Interventions' : 'Key Outcome / Conclusion'}</span>
+              ${esc(s.highlight)}
             </div>
           ` : ''}
 
           <div class="abs-box">
-            <span class="lbl">Abstract</span>
-            <span id="abs-${idx}">${esc(shortAbs)}</span>
-            ${needsExpand ? `<br><button class="toggle-abs" onclick="toggleAbs(${idx})">Read full abstract ▾</button>` : ''}
+            <span class="lbl">${s.kind === 'registry' ? 'Protocol Summary' : 'Abstract'}</span>
+            <span id="abs-${idx}">${esc(shortTxt)}</span>
+            ${canExpand ? `<br><button class="toggle-abs" onclick="toggleAbs(${idx})">Read full text ▾</button>` : ''}
           </div>
 
           <div class="actions">
-            <a class="btn btn-pub" href="${pubUrl}" target="_blank" rel="noopener">PubMed ↗</a>
-            ${pmcUrl ? `<a class="btn btn-pub" href="${pmcUrl}" target="_blank" rel="noopener">Full Text ↗</a>` : ''}
+            <a class="btn btn-pub" href="${s.primaryUrl}" target="_blank" rel="noopener">${s.primaryLabel}</a>
+            ${s.freeUrl ? `<a class="btn btn-pub" href="${s.freeUrl}" target="_blank" rel="noopener">${s.kind === 'registry' ? 'Results ↗' : 'Free PDF/Text ↗'}</a>` : ''}
             <button class="btn btn-save ${isSaved ? 'saved' : ''}" onclick="toggleSave('${esc(s.id)}')">${isSaved ? '★ Saved' : '☆ Save'}</button>
             <button class="btn btn-wa" onclick="shareWA('${esc(s.id)}')">Share</button>
           </div>
@@ -657,11 +878,11 @@
     const el = document.getElementById(`abs-${idx}`);
     const btn = el.parentElement.querySelector('.toggle-abs');
     if (btn.dataset.open === '1') {
-      el.textContent = s.fullAbstract.slice(0, 290).trim() + '...';
-      btn.textContent = 'Read full abstract ▾';
+      el.textContent = s.fullText.slice(0, 280).trim() + '...';
+      btn.textContent = 'Read full text ▾';
       btn.dataset.open = '0';
     } else {
-      el.textContent = s.fullAbstract;
+      el.textContent = s.fullText;
       btn.textContent = 'Show less ▴';
       btn.dataset.open = '1';
     }
@@ -681,7 +902,7 @@
       const found = studies.find(x => x.id === id);
       if (found) savedList.unshift(found);
     }
-    localStorage.setItem('obgyn_radar_saved_v1', JSON.stringify(savedList));
+    localStorage.setItem('obgyn_global_saved_v2', JSON.stringify(savedList));
     if (activeSpec === 'saved') {
       studies = savedList;
       renderList(`Showing ${savedList.length} saved studies`);
@@ -693,22 +914,24 @@
   function shareWA(id) {
     const s = studies.find(x => x.id === id) || savedList.find(x => x.id === id);
     if (!s) return;
-    const pubUrl = s.pmid
-      ? `https://pubmed.ncbi.nlm.nih.gov/${s.pmid}/`
-      : (s.doi ? `https://doi.org/${s.doi}` : window.location.href);
-
     const text = [
-      `*Clinical Literature Update*`,
+      `*OB/GYN & Fertility Clinical Update*`,
       ``,
       `*${s.title}*`,
-      `_${s.journal}_ (${s.pubDate})`,
-      s.conclusion ? `\n*Key Finding:* ${s.conclusion}` : '',
-      `\nPubMed: ${pubUrl}`,
-      `Explore more trials: ${window.location.origin + window.location.pathname}`
+      `_${s.subtitle}_ (${s.statusBadge})`,
+      s.highlight ? `\n*Key Highlight:* ${s.highlight}` : '',
+      `\nFull Record: ${s.primaryUrl}`,
+      `Global Trials Radar: ${window.location.origin + window.location.pathname}`
     ].filter(Boolean).join('\n');
 
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   }
+
+  document.getElementById('portalToggleBtn').addEventListener('click', () => {
+    const grid = document.getElementById('portalGrid');
+    const isOpen = grid.classList.toggle('open');
+    document.getElementById('portalArrow').textContent = isOpen ? '▴' : '▾';
+  });
 
   document.getElementById('searchForm').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -721,6 +944,7 @@
 
   document.getElementById('searchInput').addEventListener('input', (e) => {
     document.getElementById('clearBtn').style.display = e.target.value.trim() ? 'block' : 'none';
+    renderPortals();
   });
 
   document.getElementById('clearBtn').addEventListener('click', () => {
@@ -729,7 +953,7 @@
     runSearch(false);
   });
 
-  ['sortSelect', 'yearSelect', 'typeSelect'].forEach(id => {
+  ['sortSelect', 'accessSelect', 'yearSelect'].forEach(id => {
     document.getElementById(id).addEventListener('change', () => {
       if (activeSpec === 'saved') {
         activeSpec = 'all';
@@ -742,17 +966,21 @@
   document.getElementById('loadMoreBtn').addEventListener('click', () => runSearch(true));
 
   document.getElementById('resetBtn').addEventListener('click', () => {
+    activeMode = 'published';
     activeSpec = 'all';
     document.getElementById('searchInput').value = '';
     document.getElementById('clearBtn').style.display = 'none';
     document.getElementById('sortSelect').value = 'P_PDATE_D desc';
+    document.getElementById('accessSelect').value = 'ALL';
     document.getElementById('yearSelect').value = 'ALL';
-    document.getElementById('typeSelect').value = 'TRIALS';
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'published'));
+    document.getElementById('pubControls').style.display = 'grid';
     renderChips();
     runSearch(false);
   });
 
   renderChips();
+  renderPortals();
   runSearch(false);
 </script>
 </body>
