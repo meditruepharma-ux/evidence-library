@@ -25,6 +25,26 @@
       line-height: 1.5;
       padding-bottom: 84px;
     }
+    .suite-bar {
+      background: #06233d;
+      color: #e0f2fe;
+      padding: 7px 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .suite-bar a {
+      text-decoration: none;
+    }
+    .suite-bar .back-link {
+      color: #5eead4;
+    }
+    .suite-bar .switch-link {
+      color: #bae6fd;
+    }
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
@@ -118,7 +138,6 @@
       margin: 0 auto;
       padding: 12px 13px 0;
     }
-    /* 1-Tap OPD Clinical Questions Desk */
     .desk-card {
       background: #fff;
       border: 1px solid var(--border);
@@ -180,7 +199,6 @@
       color: #fff;
       border-color: var(--primary);
     }
-    /* 5 Live Database Tabs */
     .mode-tabs {
       display: flex;
       gap: 6px;
@@ -226,7 +244,6 @@
       font-weight: 600;
       outline: none;
     }
-    /* Auto-Synthesized 5-Second Evidence Snapshot */
     .snapshot-box {
       background: linear-gradient(135deg, #f0fdfa, #eff6ff);
       border: 1px solid #99f6e4;
@@ -437,7 +454,6 @@
       border-radius: 10px;
       cursor: pointer;
     }
-    /* Optional External Directories Drawer at Bottom */
     .portal-box {
       background: #fff;
       border: 1px solid var(--border);
@@ -515,7 +531,6 @@
       font-size: 10.5px;
       color: var(--muted);
     }
-    /* Floating Side-by-Side Comparison Tray */
     .compare-tray {
       display: none;
       position: fixed;
@@ -619,7 +634,6 @@
       font-weight: 700;
       cursor: pointer;
     }
-    /* Modals */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -752,11 +766,16 @@
 </head>
 <body>
 
+<div class="suite-bar">
+  <a class="back-link" href="https://meditruepharma-ux.github.io/meditrue-360/">← Meditrue 360 Suite</a>
+  <a class="switch-link" href="https://drclinicmanager.netlify.app">Clinic Manager ↗</a>
+</div>
+
 <div class="toast" id="toastBox">Copied!</div>
 
 <header>
   <div class="top-bar">
-    <span class="eyebrow">Independent Physician Evidence Desk</span>
+    <span class="eyebrow">Meditrue 360 • Clinical Evidence Desk</span>
     <span class="live-badge"><span class="dot"></span>AUTO-UPDATING LIVE</span>
   </div>
   <h1>OB/GYN, Infertility &amp; IVF Clinical Desk</h1>
@@ -770,7 +789,6 @@
 </header>
 
 <div class="container">
-  <!-- 1-Tap OPD Clinical Questions (No Searching Needed) -->
   <div class="desk-card">
     <div class="desk-head">
       <span class="desk-title">1-Tap OPD Clinical Briefings (Zero Searching)</span>
@@ -779,7 +797,6 @@
     <div class="q-chips" id="topicChips"></div>
   </div>
 
-  <!-- 5 Live Real-Time Databases -->
   <div class="mode-tabs">
     <button class="mode-btn active" data-mode="published" onclick="setMode('published')">Published<br>RCTs &amp; Reviews</button>
     <button class="mode-btn" data-mode="openalex" onclick="setMode('openalex')">All Global<br>Journals</button>
@@ -788,7 +805,6 @@
     <button class="mode-btn" data-mode="preprints" onclick="setMode('preprints')">Latest<br>Preprints</button>
   </div>
 
-  <!-- Filters -->
   <div class="controls-grid" id="pubControls">
     <select id="sortSelect" aria-label="Sort studies">
       <option value="P_PDATE_D desc">Sort: Latest First</option>
@@ -809,7 +825,6 @@
     </select>
   </div>
 
-  <!-- Auto-Synthesized 5-Second Evidence Snapshot -->
   <div class="snapshot-box" id="snapshotBox" style="display:none;">
     <div class="snap-top">
       <span class="snap-label" id="snapTitle">5-Second Clinical Evidence Snapshot</span>
@@ -829,7 +844,6 @@
     <button id="loadMoreBtn">Load Older / More Trials</button>
   </div>
 
-  <!-- Optional External Portals Drawer (Tucked at Bottom so Doctors Stay In-App) -->
   <div class="portal-box">
     <button type="button" class="portal-toggle" id="portalToggleBtn">
       <span>External Reference Directories (38 Global Registries, Guidelines &amp; Journals) ▾</span>
@@ -842,7 +856,6 @@
   </div>
 </div>
 
-<!-- Floating Side-by-Side Comparison Tray -->
 <div class="compare-tray" id="compareTray">
   <span id="compareCountText">1 study selected for comparison</span>
   <div class="tray-btns">
@@ -851,7 +864,6 @@
   </div>
 </div>
 
-<!-- In-App Study & Full Paper Reader Modal -->
 <div class="modal-backdrop" id="readerModal">
   <div class="modal-card">
     <div class="modal-head">
@@ -862,7 +874,6 @@
   </div>
 </div>
 
-<!-- Side-by-Side Comparison Matrix Modal -->
 <div class="modal-backdrop" id="compareModal">
   <div class="modal-card">
     <div class="modal-head">
@@ -874,11 +885,10 @@
 </div>
 
 <footer>
-  Unbiased Real-Time Clinical Evidence Synthesis • Complimentary Physician Service by Meditrue Pharmaceuticals
+  Meditrue 360 • Unbiased Real-Time Clinical Evidence Synthesis by Meditrue Pharmaceuticals
 </footer>
 
 <script>
-  // Installable PWA Web Manifest
   (function setupPWA() {
     try {
       const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#082f52"/><text x="96" y="118" font-family="sans-serif" font-size="82" font-weight="bold" fill="#34d399" text-anchor="middle">Rx</text></svg>`;
@@ -904,7 +914,6 @@
   document.querySelector('#yearSelect option[value="ALL"]').textContent = `Years: All (1980–${CURRENT_YEAR})`;
   document.querySelector('#yearSelect option[value="LATEST"]').textContent = `Years: ${CURRENT_YEAR - 1}–${CURRENT_YEAR}`;
 
-  // 12 Ready-Made OPD Clinical Questions (Zero Searching Required)
   const CLINICAL_QUESTIONS = [
     {
       id: 'today',
@@ -1107,7 +1116,6 @@
     return { evidenceLevel, sampleSize, sampleNum, pValue };
   }
 
-  // Build Auto-Synthesized 5-Second Evidence Snapshot
   function renderEvidenceSnapshot(list, topicTitle) {
     const box = document.getElementById('snapshotBox');
     const ul = document.getElementById('snapList');
@@ -2079,7 +2087,7 @@
       `_${s.subtitle}_ (${s.statusBadge})`,
       s.highlight ? `\n*Key Highlight:* ${s.highlight}` : '',
       `\nFull Record: ${s.primaryUrl}`,
-      `Clinical Desk: ${window.location.origin + window.location.pathname}`
+      `Meditrue 360 Suite: https://meditruepharma-ux.github.io/meditrue-360/`
     ].filter(Boolean).join('\n');
 
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
