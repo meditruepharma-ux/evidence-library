@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#082f52" />
-  <title>Universal OB/GYN, Infertility & IVF Evidence & Trials Hub</title>
+  <title>OB/GYN, Infertility & IVF — Instant Clinical Evidence Desk</title>
   <style>
     :root {
       --primary: #0f4c81;
@@ -32,7 +32,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      box-shadow: 0 2px 12px rgba(8, 47, 82, 0.2);
+      box-shadow: 0 2px 12px rgba(8, 47, 82, 0.22);
     }
     .top-bar {
       display: flex;
@@ -43,7 +43,7 @@
     .eyebrow {
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
       color: #bae6fd;
     }
@@ -118,6 +118,68 @@
       margin: 0 auto;
       padding: 12px 13px 0;
     }
+    /* 1-Tap OPD Clinical Questions Desk */
+    .desk-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .desk-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .desk-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary-dark);
+    }
+    .india-pill {
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid #fdba74;
+      background: #fff7ed;
+      color: #9a3412;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .india-pill.active {
+      background: #ea580c;
+      color: #fff;
+      border-color: #ea580c;
+    }
+    .q-chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .q-chips::-webkit-scrollbar { display: none; }
+    .q-chip {
+      white-space: nowrap;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .q-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
     /* 5 Live Database Tabs */
     .mode-tabs {
       display: flex;
@@ -130,13 +192,13 @@
     .mode-tabs::-webkit-scrollbar { display: none; }
     .mode-btn {
       flex: 1 0 auto;
-      min-width: 90px;
-      padding: 8px 8px;
+      min-width: 88px;
+      padding: 7px 7px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       text-align: center;
       cursor: pointer;
@@ -146,121 +208,6 @@
       background: var(--primary-dark);
       color: #fff;
       border-color: var(--primary-dark);
-    }
-    /* 38-Platform Global Hub */
-    .portal-box {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 10px;
-      overflow: hidden;
-    }
-    .portal-toggle {
-      width: 100%;
-      background: #f8fafc;
-      border: none;
-      padding: 10px 13px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary);
-      cursor: pointer;
-      text-align: left;
-    }
-    .portal-panel {
-      display: none;
-      padding: 11px;
-      border-top: 1px solid var(--border);
-      background: #fff;
-    }
-    .portal-panel.open { display: block; }
-    .portal-cats {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 9px;
-      margin-bottom: 9px;
-      border-bottom: 1px solid var(--border);
-      scrollbar-width: none;
-    }
-    .portal-cats::-webkit-scrollbar { display: none; }
-    .pcat-btn {
-      white-space: nowrap;
-      padding: 5px 10px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--text);
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .pcat-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .portal-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
-    }
-    .portal-link {
-      display: flex;
-      flex-direction: column;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      text-decoration: none;
-      color: var(--text);
-    }
-    .portal-link strong {
-      font-size: 12px;
-      color: var(--primary);
-    }
-    .portal-link span {
-      font-size: 10.5px;
-      color: var(--muted);
-    }
-    /* Specialty Chips + India Cohort Toggle */
-    .chips {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 8px;
-      scrollbar-width: none;
-    }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip {
-      white-space: nowrap;
-      padding: 6px 12px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .chip.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .chip-india {
-      border-color: #fdba74;
-      background: #fff7ed;
-      color: #9a3412;
-      font-weight: 700;
-    }
-    .chip-india.active {
-      background: #ea580c;
-      color: #fff;
-      border-color: #ea580c;
     }
     .controls-grid {
       display: grid;
@@ -278,6 +225,48 @@
       font-size: 11.5px;
       font-weight: 600;
       outline: none;
+    }
+    /* Auto-Synthesized 5-Second Evidence Snapshot */
+    .snapshot-box {
+      background: linear-gradient(135deg, #f0fdfa, #eff6ff);
+      border: 1px solid #99f6e4;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 13px;
+      margin-bottom: 11px;
+    }
+    .snap-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .snap-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #0f766e;
+    }
+    .digest-btn {
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .snap-list {
+      padding-left: 16px;
+      font-size: 12.5px;
+      color: #1e293b;
+    }
+    .snap-list li {
+      margin-bottom: 4px;
     }
     .status-bar {
       display: flex;
@@ -436,7 +425,7 @@
     }
     .load-more-wrap {
       text-align: center;
-      margin-top: 14px;
+      margin: 14px 0 18px;
     }
     #loadMoreBtn {
       background: #fff;
@@ -448,7 +437,85 @@
       border-radius: 10px;
       cursor: pointer;
     }
-    /* Floating Comparison Tray */
+    /* Optional External Directories Drawer at Bottom */
+    .portal-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 16px;
+      overflow: hidden;
+    }
+    .portal-toggle {
+      width: 100%;
+      background: #f8fafc;
+      border: none;
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: left;
+    }
+    .portal-panel {
+      display: none;
+      padding: 11px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .portal-panel.open { display: block; }
+    .portal-cats {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 9px;
+      margin-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .portal-cats::-webkit-scrollbar { display: none; }
+    .pcat-btn {
+      white-space: nowrap;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pcat-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+    .portal-link {
+      display: flex;
+      flex-direction: column;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .portal-link strong {
+      font-size: 12px;
+      color: var(--primary);
+    }
+    .portal-link span {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    /* Floating Side-by-Side Comparison Tray */
     .compare-tray {
       display: none;
       position: fixed;
@@ -496,7 +563,6 @@
       font-weight: 600;
       cursor: pointer;
     }
-    /* Toast Notification */
     .toast {
       position: fixed;
       top: 76px;
@@ -679,66 +745,60 @@
       text-align: center;
       font-size: 11.5px;
       color: var(--muted);
-      margin-top: 24px;
+      margin-top: 20px;
       padding: 0 16px;
     }
   </style>
 </head>
 <body>
 
-<div class="toast" id="toastBox">Copied to clipboard!</div>
+<div class="toast" id="toastBox">Copied!</div>
 
 <header>
   <div class="top-bar">
-    <span class="eyebrow">All Global OB/GYN, Infertility &amp; IVF Sources</span>
-    <span class="live-badge"><span class="dot"></span>5 ENGINES + 38 PORTALS</span>
+    <span class="eyebrow">Independent Physician Evidence Desk</span>
+    <span class="live-badge"><span class="dot"></span>AUTO-UPDATING LIVE</span>
   </div>
-  <h1>Universal Clinical Trials &amp; Evidence Hub</h1>
+  <h1>OB/GYN, Infertility &amp; IVF Clinical Desk</h1>
   <form class="search-row" id="searchForm">
     <div class="input-wrap">
-      <input type="search" id="searchInput" placeholder="Search IVF, PCOS, RPL, letrozole, endometriosis..." />
+      <input type="search" id="searchInput" placeholder="Optional custom search (or tap a clinical question below)..." />
       <button type="button" id="clearBtn" aria-label="Clear">✕</button>
     </div>
-    <button type="submit" id="searchBtn">Search</button>
+    <button type="submit" id="searchBtn">Ask</button>
   </form>
 </header>
 
 <div class="container">
-  <!-- 5 Live Real-Time Search Feeds -->
-  <div class="mode-tabs">
-    <button class="mode-btn active" data-mode="published" onclick="setMode('published')">PubMed &amp;<br>PMC Trials</button>
-    <button class="mode-btn" data-mode="openalex" onclick="setMode('openalex')">OpenAlex<br>(250M+ Global)</button>
-    <button class="mode-btn" data-mode="ongoing" onclick="setMode('ongoing')">Ongoing<br>Trials (Live)</button>
-    <button class="mode-btn" data-mode="completed" onclick="setMode('completed')">Completed<br>Registry</button>
-    <button class="mode-btn" data-mode="preprints" onclick="setMode('preprints')">All<br>Preprints</button>
-  </div>
-
-  <!-- All 38 Global Registries, Guideline Authorities, OA Engines & Top Journals -->
-  <div class="portal-box">
-    <button type="button" class="portal-toggle" id="portalToggleBtn">
-      <span>All 38 Global Trial Registries, Guidelines, OA Engines &amp; Journals ↗</span>
-      <span id="portalArrow">▾</span>
-    </button>
-    <div class="portal-panel" id="portalPanel">
-      <div class="portal-cats" id="portalCats"></div>
-      <div class="portal-grid" id="portalGrid"></div>
+  <!-- 1-Tap OPD Clinical Questions (No Searching Needed) -->
+  <div class="desk-card">
+    <div class="desk-head">
+      <span class="desk-title">1-Tap OPD Clinical Briefings (Zero Searching)</span>
+      <button type="button" class="india-pill" id="indiaToggleBtn" onclick="toggleIndia()">🇮🇳 India Cohort</button>
     </div>
+    <div class="q-chips" id="topicChips"></div>
   </div>
 
-  <!-- Specialty Chips + India Cohort Filter -->
-  <div class="chips" id="topicChips"></div>
+  <!-- 5 Live Real-Time Databases -->
+  <div class="mode-tabs">
+    <button class="mode-btn active" data-mode="published" onclick="setMode('published')">Published<br>RCTs &amp; Reviews</button>
+    <button class="mode-btn" data-mode="openalex" onclick="setMode('openalex')">All Global<br>Journals</button>
+    <button class="mode-btn" data-mode="ongoing" onclick="setMode('ongoing')">Recruiting<br>Trials (Live)</button>
+    <button class="mode-btn" data-mode="completed" onclick="setMode('completed')">Completed<br>Trial Results</button>
+    <button class="mode-btn" data-mode="preprints" onclick="setMode('preprints')">Latest<br>Preprints</button>
+  </div>
 
-  <!-- Controls -->
+  <!-- Filters -->
   <div class="controls-grid" id="pubControls">
     <select id="sortSelect" aria-label="Sort studies">
-      <option value="P_PDATE_D desc">Sort: Newest First</option>
-      <option value="CITED desc">Sort: Most Cited (Classic)</option>
-      <option value="RELEVANCE">Sort: Best Match</option>
+      <option value="P_PDATE_D desc">Sort: Latest First</option>
+      <option value="CITED desc">Sort: Landmark / Most Cited</option>
+      <option value="RELEVANCE">Sort: Best Clinical Match</option>
     </select>
 
     <select id="accessSelect" aria-label="Full text access">
-      <option value="ALL">Access: All Papers</option>
-      <option value="FREE">Access: Free Full Text Only</option>
+      <option value="ALL">Access: All Trials</option>
+      <option value="FREE">Access: Full Paper In-App</option>
     </select>
 
     <select id="yearSelect" aria-label="Filter by year">
@@ -749,19 +809,40 @@
     </select>
   </div>
 
+  <!-- Auto-Synthesized 5-Second Evidence Snapshot -->
+  <div class="snapshot-box" id="snapshotBox" style="display:none;">
+    <div class="snap-top">
+      <span class="snap-label" id="snapTitle">5-Second Clinical Evidence Snapshot</span>
+      <button type="button" class="digest-btn" onclick="sendWhatsAppDigest()">Send 5-Study Briefing to WhatsApp</button>
+    </div>
+    <ul class="snap-list" id="snapList"></ul>
+  </div>
+
   <div class="status-bar">
-    <span id="statusText">Connecting to live medical databases...</span>
-    <button class="reset-btn" id="resetBtn" style="display:none;">Reset Filters</button>
+    <span id="statusText">Preparing clinical briefing...</span>
+    <button class="reset-btn" id="resetBtn" style="display:none;">Reset</button>
   </div>
 
   <div id="cardsList"></div>
 
   <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
-    <button id="loadMoreBtn">Load Older / More Studies</button>
+    <button id="loadMoreBtn">Load Older / More Trials</button>
+  </div>
+
+  <!-- Optional External Portals Drawer (Tucked at Bottom so Doctors Stay In-App) -->
+  <div class="portal-box">
+    <button type="button" class="portal-toggle" id="portalToggleBtn">
+      <span>External Reference Directories (38 Global Registries, Guidelines &amp; Journals) ▾</span>
+      <span id="portalArrow">▾</span>
+    </button>
+    <div class="portal-panel" id="portalPanel">
+      <div class="portal-cats" id="portalCats"></div>
+      <div class="portal-grid" id="portalGrid"></div>
+    </div>
   </div>
 </div>
 
-<!-- Floating Side-by-Side Comparison Bar -->
+<!-- Floating Side-by-Side Comparison Tray -->
 <div class="compare-tray" id="compareTray">
   <span id="compareCountText">1 study selected for comparison</span>
   <div class="tray-btns">
@@ -793,7 +874,7 @@
 </div>
 
 <footer>
-  Live Indexing across PubMed, MEDLINE, PMC, OpenAlex, ClinicalTrials.gov &amp; medRxiv • Free Physician Portal by Meditrue Pharmaceuticals
+  Unbiased Real-Time Clinical Evidence Synthesis • Complimentary Physician Service by Meditrue Pharmaceuticals
 </footer>
 
 <script>
@@ -803,8 +884,8 @@
       const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#082f52"/><text x="96" y="118" font-family="sans-serif" font-size="82" font-weight="bold" fill="#34d399" text-anchor="middle">Rx</text></svg>`;
       const iconUrl = 'data:image/svg+xml;base64,' + btoa(iconSvg);
       const manifest = {
-        name: 'OB/GYN, Infertility & IVF Trials Hub',
-        short_name: 'OB/GYN Trials',
+        name: 'OB/GYN & IVF Clinical Evidence Desk',
+        short_name: 'OB/GYN Desk',
         start_url: location.href,
         display: 'standalone',
         background_color: '#f1f5f9',
@@ -823,59 +904,95 @@
   document.querySelector('#yearSelect option[value="ALL"]').textContent = `Years: All (1980–${CURRENT_YEAR})`;
   document.querySelector('#yearSelect option[value="LATEST"]').textContent = `Years: ${CURRENT_YEAR - 1}–${CURRENT_YEAR}`;
 
-  const SPECIALTIES = [
+  // 12 Ready-Made OPD Clinical Questions (Zero Searching Required)
+  const CLINICAL_QUESTIONS = [
     {
-      id: 'all',
-      label: 'All OB/GYN & IVF',
-      simple: 'in vitro fertilization OR infertility OR polycystic ovary syndrome OR pregnancy',
-      cond: 'Infertility OR Pregnancy Complications OR Polycystic Ovary Syndrome OR Endometriosis',
-      query: '("in vitro fertilization" OR IVF OR infertility OR "polycystic ovary syndrome" OR "recurrent pregnancy loss" OR endometriosis OR preeclampsia OR "antenatal care")'
+      id: 'today',
+      label: 'Latest OB/GYN & IVF Updates',
+      simple: 'in vitro fertilization OR infertility OR polycystic ovary syndrome OR preeclampsia',
+      cond: 'Infertility OR Polycystic Ovary Syndrome OR Endometriosis OR Preeclampsia',
+      query: '("in vitro fertilization" OR IVF OR infertility OR "polycystic ovary syndrome" OR "recurrent pregnancy loss" OR endometriosis OR preeclampsia)'
     },
     {
-      id: 'ivf',
-      label: 'IVF & ART',
-      simple: 'IVF OR ICSI OR embryo transfer OR ovarian stimulation',
-      cond: 'Infertility OR In Vitro Fertilization OR Assisted Reproductive Technology',
-      query: '("in vitro fertilization" OR IVF OR ICSI OR "embryo transfer" OR "ovarian stimulation" OR "poor ovarian response" OR "luteal phase support")'
+      id: 'ivf_por',
+      label: 'IVF: Poor Ovarian Response',
+      simple: 'poor ovarian response IVF OR diminished ovarian reserve',
+      cond: 'Diminished Ovarian Reserve OR Poor Ovarian Response',
+      query: '("poor ovarian response" OR "poor ovarian responders" OR "diminished ovarian reserve" OR "POSEIDON") AND (IVF OR ICSI)'
     },
     {
-      id: 'pcos',
-      label: 'PCOS & Ovulation',
-      simple: 'polycystic ovary syndrome OR PCOS OR ovulation induction',
-      cond: 'Polycystic Ovary Syndrome OR Anovulation',
-      query: '("polycystic ovary syndrome" OR PCOS OR "ovulation induction" OR letrozole OR "myo-inositol" OR "anti-mullerian hormone")'
+      id: 'ivf_luteal',
+      label: 'IVF: Luteal Phase & FET Protocols',
+      simple: 'luteal phase support IVF OR frozen embryo transfer progesterone',
+      cond: 'In Vitro Fertilization OR Embryo Transfer',
+      query: '("luteal phase support" OR "frozen embryo transfer" OR "endometrial preparation") AND (progesterone OR dydrogesterone OR IVF)'
+    },
+    {
+      id: 'rif',
+      label: 'Recurrent Implantation Failure',
+      simple: 'recurrent implantation failure IVF',
+      cond: 'Recurrent Implantation Failure',
+      query: '("recurrent implantation failure" OR "repeated implantation failure" OR "endometrial receptivity")'
+    },
+    {
+      id: 'pcos_oi',
+      label: 'PCOS: Ovulation Induction',
+      simple: 'PCOS ovulation induction letrozole clomiphene',
+      cond: 'Polycystic Ovary Syndrome',
+      query: '("polycystic ovary syndrome" OR PCOS) AND ("ovulation induction" OR letrozole OR clomiphene OR gonadotropin)'
+    },
+    {
+      id: 'pcos_met',
+      label: 'PCOS: Insulin & Inositols',
+      simple: 'PCOS myo-inositol metformin insulin resistance',
+      cond: 'Polycystic Ovary Syndrome',
+      query: '("polycystic ovary syndrome" OR PCOS) AND ("myo-inositol" OR "d-chiro-inositol" OR metformin OR "insulin resistance")'
     },
     {
       id: 'rpl',
-      label: 'Recurrent Loss & RIF',
-      simple: 'recurrent pregnancy loss OR recurrent miscarriage OR implantation failure',
-      cond: 'Recurrent Pregnancy Loss OR Habitual Abortion OR Implantation Failure',
-      query: '("recurrent pregnancy loss" OR "recurrent miscarriage" OR "recurrent implantation failure" OR thrombophilia OR homocysteine)'
+      label: 'Recurrent Pregnancy Loss',
+      simple: 'recurrent pregnancy loss miscarriage treatment',
+      cond: 'Recurrent Pregnancy Loss',
+      query: '("recurrent pregnancy loss" OR "recurrent miscarriage") AND (progesterone OR aspirin OR heparin OR folate OR homocysteine)'
     },
     {
       id: 'endo',
-      label: 'Endometriosis',
-      simple: 'endometriosis OR adenomyosis OR endometrioma',
+      label: 'Endometriosis & Adenomyosis',
+      simple: 'endometriosis adenomyosis fertility pain treatment',
       cond: 'Endometriosis OR Adenomyosis',
-      query: '(endometriosis OR adenomyosis OR endometrioma OR dienogest)'
+      query: '(endometriosis OR adenomyosis OR endometrioma) AND (dienogest OR letrozole OR GnRH OR fertility)'
     },
     {
-      id: 'anc',
-      label: 'High-Risk Pregnancy',
-      simple: 'preeclampsia OR gestational diabetes OR maternal anemia OR preterm birth',
-      cond: 'Preeclampsia OR Gestational Diabetes OR Maternal Anemia OR Preterm Birth',
-      query: '(preeclampsia OR "gestational diabetes" OR "fetal growth restriction" OR "maternal anemia" OR "preterm birth" OR "neural tube")'
+      id: 'preeclampsia',
+      label: 'Preeclampsia & FGR Prevention',
+      simple: 'preeclampsia prevention aspirin calcium arginine',
+      cond: 'Preeclampsia OR Fetal Growth Restriction',
+      query: '(preeclampsia OR "fetal growth restriction") AND (aspirin OR calcium OR "L-arginine" OR "sFlt-1")'
+    },
+    {
+      id: 'anemia',
+      label: 'Maternal Iron Deficiency Anemia',
+      simple: 'maternal iron deficiency anemia pregnancy ferric',
+      cond: 'Maternal Anemia OR Iron Deficiency Anemia',
+      query: '("maternal anemia" OR "iron deficiency anemia") AND pregnancy AND ("ferric" OR lactoferrin OR "intravenous iron" OR "ferrous")'
+    },
+    {
+      id: 'gdm',
+      label: 'Gestational Diabetes (GDM)',
+      simple: 'gestational diabetes mellitus prevention treatment',
+      cond: 'Gestational Diabetes',
+      query: '("gestational diabetes") AND (metformin OR insulin OR myo-inositol OR "glycemic control")'
     },
     {
       id: 'male',
-      label: 'Male Infertility',
-      simple: 'male infertility OR sperm DNA fragmentation OR oligoasthenoteratozoospermia',
-      cond: 'Male Infertility OR Oligospermia OR Azoospermia',
-      query: '("male infertility" OR "sperm DNA fragmentation" OR oligoasthenoteratozoospermia OR azoospermia OR varicocele)'
+      label: 'Male Infertility & Sperm DNA',
+      simple: 'male infertility sperm DNA fragmentation antioxidant',
+      cond: 'Male Infertility OR Oligospermia',
+      query: '("male infertility" OR "sperm DNA fragmentation" OR oligoasthenoteratozoospermia) AND (antioxidant OR coenzyme OR carnitine OR varicocele)'
     },
     {
       id: 'saved',
-      label: 'Saved ★',
+      label: 'Saved Library ★',
       simple: '',
       cond: '',
       query: ''
@@ -883,14 +1000,14 @@
   ];
 
   let activeMode = 'published';
-  let activeSpec = 'all';
+  let activeSpec = 'today';
   let indiaOnly = false;
   let activePortalCat = 'all';
   let studies = [];
   let nextToken = '';
   let oaPage = 1;
   let compareList = [];
-  let savedList = JSON.parse(localStorage.getItem('obgyn_universal_saved_v2') || '[]');
+  let savedList = JSON.parse(localStorage.getItem('obgyn_desk_saved_v1') || '[]');
 
   const esc = (s) => String(s || '')
     .replace(/&/g, '&amp;')
@@ -904,7 +1021,7 @@
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(el._t);
-    el._t = setTimeout(() => el.classList.remove('show'), 2500);
+    el._t = setTimeout(() => el.classList.remove('show'), 2600);
   }
 
   function copyText(text, toastMsg) {
@@ -951,12 +1068,11 @@
     return words.filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
   }
 
-  // Automatic Study-Power & Evidence Level Extractor
   function extractStudyMetrics(title, text, kind, enrollCount) {
     const combined = `${title} ${text}`;
     let evidenceLevel = '';
     if (kind === 'registry') {
-      evidenceLevel = 'Clinical Trial Protocol';
+      evidenceLevel = 'Trial Protocol';
     } else if (/meta-analysis|systematic review|cochrane/i.test(combined)) {
       evidenceLevel = 'Level 1: Meta-Analysis / Review';
     } else if (/randomized controlled trial|randomised controlled trial|\brct\b|double-blind|placebo-controlled|randomly assigned/i.test(combined)) {
@@ -967,15 +1083,18 @@
       evidenceLevel = 'Level 3: Observational Cohort';
     }
 
+    let sampleNum = 0;
     let sampleSize = '';
     if (enrollCount && Number(enrollCount) > 0) {
-      sampleSize = `n = ${Number(enrollCount).toLocaleString()}`;
+      sampleNum = Number(enrollCount);
+      sampleSize = `n = ${sampleNum.toLocaleString()}`;
     } else {
       const nMatch = combined.match(/\(\s*n\s*=\s*(\d{2,6})\s*\)/i)
         || combined.match(/\bn\s*=\s*(\d{2,6})\b/i)
         || combined.match(/\b(\d{2,5})\s+(?:women|patients|participants|pregnancies|couples|cycles|embryos|subjects)\b/i);
       if (nMatch && Number(nMatch[1]) >= 10 && Number(nMatch[1]) <= 500000) {
-        sampleSize = `n = ${Number(nMatch[1]).toLocaleString()}`;
+        sampleNum = Number(nMatch[1]);
+        sampleSize = `n = ${sampleNum.toLocaleString()}`;
       }
     }
 
@@ -985,7 +1104,61 @@
       pValue = `p ${pMatch[1]} ${pMatch[2]}`;
     }
 
-    return { evidenceLevel, sampleSize, pValue };
+    return { evidenceLevel, sampleSize, sampleNum, pValue };
+  }
+
+  // Build Auto-Synthesized 5-Second Evidence Snapshot
+  function renderEvidenceSnapshot(list, topicTitle) {
+    const box = document.getElementById('snapshotBox');
+    const ul = document.getElementById('snapList');
+    if (!list || !list.length) {
+      box.style.display = 'none';
+      return;
+    }
+
+    const rctCount = list.filter(x => /Level 1/i.test(x.evidenceLevel || '')).length;
+    const maxSampleObj = list.reduce((best, cur) => (cur.sampleNum > (best?.sampleNum || 0) ? cur : best), null);
+    const keyTakeaways = list
+      .filter(x => x.highlight)
+      .slice(0, 2)
+      .map(x => `${x.highlight} (${x.subtitle.split('•')[0].trim()})`);
+
+    const bullets = [];
+    bullets.push(`<strong>Evidence Volume:</strong> Analyzed top ${list.length} studies for <em>${esc(topicTitle)}</em>${rctCount ? ` (${rctCount} Level-1 RCTs / Meta-Analyses)` : ''}${maxSampleObj && maxSampleObj.sampleSize ? `; largest cohort: <strong>${esc(maxSampleObj.sampleSize)}</strong>` : ''}.`);
+    keyTakeaways.forEach(t => bullets.push(esc(t)));
+    if (bullets.length === 1 && list[0]) {
+      bullets.push(`<strong>Top Indexed Study:</strong> ${esc(list[0].title)} (${esc(list[0].statusBadge)}).`);
+    }
+
+    document.getElementById('snapTitle').textContent = `5-Second Snapshot • ${topicTitle}`;
+    ul.innerHTML = bullets.map(b => `<li>${b}</li>`).join('');
+    box.style.display = 'block';
+  }
+
+  function sendWhatsAppDigest() {
+    if (!studies.length) return;
+    const topicObj = CLINICAL_QUESTIONS.find(x => x.id === activeSpec);
+    const typed = document.getElementById('searchInput').value.trim();
+    const heading = typed ? `Topic: ${typed}` : (topicObj ? topicObj.label : 'OB/GYN & IVF Updates');
+    const top5 = studies.slice(0, 5);
+
+    const lines = [
+      `*OB/GYN & IVF Clinical Briefing (${heading})*`,
+      `_Auto-curated peer-reviewed updates_`,
+      ``
+    ];
+
+    top5.forEach((s, i) => {
+      const power = [s.sampleSize, s.pValue].filter(Boolean).join(', ');
+      lines.push(`*${i + 1}. ${s.title}*${power ? ` [${power}]` : ''}`);
+      lines.push(`_${s.subtitle}_`);
+      if (s.highlight) lines.push(`Finding: ${s.highlight}`);
+      lines.push(`Link: ${s.primaryUrl}`);
+      lines.push(``);
+    });
+
+    lines.push(`Open Full Interactive Desk: ${window.location.origin + window.location.pathname}`);
+    window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
   }
 
   async function fetchWithTimeout(url, ms = 11000, asText = false) {
@@ -1013,20 +1186,9 @@
 
   function getActiveTopicKeyword() {
     const typed = document.getElementById('searchInput').value.trim();
-    let base = typed;
-    if (!base) {
-      const map = {
-        all: 'gynecology infertility IVF',
-        ivf: 'in vitro fertilization IVF',
-        pcos: 'polycystic ovary syndrome PCOS',
-        rpl: 'recurrent pregnancy loss',
-        endo: 'endometriosis adenomyosis',
-        anc: 'preeclampsia pregnancy',
-        male: 'male infertility sperm',
-        saved: 'gynecology infertility'
-      };
-      base = map[activeSpec] || 'gynecology infertility';
-    }
+    if (typed) return indiaOnly ? `${typed} India` : typed;
+    const obj = CLINICAL_QUESTIONS.find(s => s.id === activeSpec) || CLINICAL_QUESTIONS[0];
+    const base = obj.simple || 'gynecology infertility IVF';
     return indiaOnly ? `${base} India` : base;
   }
 
@@ -1106,19 +1268,19 @@
   }
 
   function renderChips() {
-    const indiaBtn = `<button class="chip chip-india ${indiaOnly ? 'active' : ''}" onclick="toggleIndia()">🇮🇳 India Cohort${indiaOnly ? ' ✓' : ''}</button>`;
-    const specBtns = SPECIALTIES.map(sp => `
-      <button class="chip ${activeSpec === sp.id ? 'active' : ''}"
+    document.getElementById('topicChips').innerHTML = CLINICAL_QUESTIONS.map(sp => `
+      <button class="q-chip ${activeSpec === sp.id ? 'active' : ''}"
               onclick="chooseSpecialty('${sp.id}')">${esc(sp.label)}</button>
     `).join('');
-    document.getElementById('topicChips').innerHTML = indiaBtn + specBtns;
   }
 
   function toggleIndia() {
     indiaOnly = !indiaOnly;
-    renderChips();
+    const btn = document.getElementById('indiaToggleBtn');
+    btn.classList.toggle('active', indiaOnly);
+    btn.textContent = indiaOnly ? '🇮🇳 India Cohort ✓' : '🇮🇳 India Cohort';
     if (activeSpec === 'saved') {
-      activeSpec = 'all';
+      activeSpec = 'today';
       renderChips();
     }
     runSearch(false);
@@ -1126,6 +1288,7 @@
 
   function showSkeletons() {
     document.getElementById('loadMoreWrap').style.display = 'none';
+    document.getElementById('snapshotBox').style.display = 'none';
     document.getElementById('cardsList').innerHTML = [1, 2, 3].map(() => `
       <div class="skel">
         <div class="skel-bar" style="width:45%"></div>
@@ -1144,10 +1307,17 @@
     document.getElementById('pubControls').style.display =
       (mode === 'published' || mode === 'openalex' || mode === 'preprints') ? 'grid' : 'none';
     if (activeSpec === 'saved') {
-      activeSpec = 'all';
+      activeSpec = 'today';
       renderChips();
     }
     runSearch(false);
+  }
+
+  function getCurrentTopicTitle() {
+    const typed = document.getElementById('searchInput').value.trim();
+    if (typed) return typed;
+    const obj = CLINICAL_QUESTIONS.find(x => x.id === activeSpec) || CLINICAL_QUESTIONS[0];
+    return obj.label;
   }
 
   async function runSearch(append = false) {
@@ -1156,11 +1326,12 @@
     if (activeSpec === 'saved') {
       studies = savedList;
       document.getElementById('loadMoreWrap').style.display = 'none';
+      renderEvidenceSnapshot(studies, 'Saved Physician Library');
       renderList(`Showing ${savedList.length} saved studies`);
       return;
     }
 
-    const isFiltered = activeSpec !== 'all' ||
+    const isFiltered = activeSpec !== 'today' ||
       indiaOnly ||
       document.getElementById('searchInput').value.trim() !== '' ||
       document.getElementById('yearSelect').value !== 'ALL' ||
@@ -1188,7 +1359,7 @@
 
   async function fetchOpenAlex(append) {
     const userQ = document.getElementById('searchInput').value.trim();
-    const spec = SPECIALTIES.find(s => s.id === activeSpec) || SPECIALTIES[0];
+    const spec = CLINICAL_QUESTIONS.find(s => s.id === activeSpec) || CLINICAL_QUESTIONS[0];
     const searchStr = userQ || spec.simple;
     const yearVal = document.getElementById('yearSelect').value;
     const accessVal = document.getElementById('accessSelect').value;
@@ -1254,8 +1425,9 @@
 
       studies = append ? [...studies, ...mapped] : mapped;
       document.getElementById('loadMoreWrap').style.display = studies.length < total ? 'block' : 'none';
-      document.getElementById('loadMoreBtn').textContent = 'Load Older / More Studies';
-      renderList(`OpenAlex Global${indiaOnly ? ' (India)' : ''} • ${total.toLocaleString()} papers found`);
+      document.getElementById('loadMoreBtn').textContent = 'Load Older / More Trials';
+      renderEvidenceSnapshot(studies, getCurrentTopicTitle());
+      renderList(`All Global Journals${indiaOnly ? ' (India)' : ''} • ${total.toLocaleString()} studies found`);
     } catch (err) {
       handleFetchError(append);
     }
@@ -1263,7 +1435,7 @@
 
   async function fetchEuropePMC(append) {
     const userQ = document.getElementById('searchInput').value.trim();
-    const spec = SPECIALTIES.find(s => s.id === activeSpec) || SPECIALTIES[0];
+    const spec = CLINICAL_QUESTIONS.find(s => s.id === activeSpec) || CLINICAL_QUESTIONS[0];
     const yearVal = document.getElementById('yearSelect').value;
     const accessVal = document.getElementById('accessSelect').value;
     const sortVal = document.getElementById('sortSelect').value;
@@ -1337,14 +1509,15 @@
       });
 
       studies = append ? [...studies, ...mapped] : mapped;
-      if (!append) localStorage.setItem('obgyn_universal_cache_v2', JSON.stringify(studies));
+      if (!append) localStorage.setItem('obgyn_desk_cache_v1', JSON.stringify(studies));
 
       const hasMore = newCursor && newCursor !== cursor && studies.length < hitCount;
       nextToken = newCursor;
       document.getElementById('loadMoreWrap').style.display = hasMore ? 'block' : 'none';
-      document.getElementById('loadMoreBtn').textContent = 'Load Older / More Studies';
+      document.getElementById('loadMoreBtn').textContent = 'Load Older / More Trials';
 
-      const sourceName = activeMode === 'preprints' ? 'All Preprints' : 'PubMed & PMC';
+      const sourceName = activeMode === 'preprints' ? 'Latest Preprints' : 'Peer-Reviewed RCTs & Reviews';
+      renderEvidenceSnapshot(studies, getCurrentTopicTitle());
       renderList(`${sourceName}${indiaOnly ? ' (India)' : ''} • ${hitCount.toLocaleString()} studies found`);
     } catch (e) {
       if (!append) {
@@ -1442,9 +1615,10 @@
         };
       });
 
-      localStorage.setItem('obgyn_universal_cache_v2', JSON.stringify(studies));
+      localStorage.setItem('obgyn_desk_cache_v1', JSON.stringify(studies));
       document.getElementById('loadMoreWrap').style.display = 'none';
-      renderList(`PubMed Live${indiaOnly ? ' (India)' : ''} • ${total.toLocaleString()} studies found`);
+      renderEvidenceSnapshot(studies, getCurrentTopicTitle());
+      renderList(`Live Trials${indiaOnly ? ' (India)' : ''} • ${total.toLocaleString()} studies found`);
     } catch (backupErr) {
       handleFetchError(false);
     }
@@ -1452,12 +1626,11 @@
 
   async function fetchClinicalTrialsGov(append) {
     const userQ = document.getElementById('searchInput').value.trim();
-    const spec = SPECIALTIES.find(s => s.id === activeSpec) || SPECIALTIES[0];
+    const spec = CLINICAL_QUESTIONS.find(s => s.id === activeSpec) || CLINICAL_QUESTIONS[0];
     const statusFilter = activeMode === 'ongoing'
       ? 'RECRUITING,NOT_YET_RECRUITING,ACTIVE_NOT_RECRUITING'
       : 'COMPLETED';
 
-    // Use precision query.cond for specialty chips; query.term for custom searches
     const searchParam = userQ
       ? `query.term=${encodeURIComponent(userQ)}`
       : `query.cond=${encodeURIComponent(spec.cond)}`;
@@ -1524,15 +1697,15 @@
       document.getElementById('loadMoreBtn').textContent = 'Load More Registry Trials';
 
       const label = activeMode === 'ongoing'
-        ? `ClinicalTrials.gov Ongoing${indiaOnly ? ' (India)' : ''} • ${total.toLocaleString()} active/recruiting trials`
-        : `ClinicalTrials.gov Completed${indiaOnly ? ' (India)' : ''} • ${total.toLocaleString()} completed trials`;
+        ? `Ongoing Recruiting Trials${indiaOnly ? ' (India)' : ''} • ${total.toLocaleString()} active studies`
+        : `Completed Trials${indiaOnly ? ' (India)' : ''} • ${total.toLocaleString()} studies`;
+      renderEvidenceSnapshot(studies, getCurrentTopicTitle());
       renderList(label);
     } catch (e) {
       handleFetchError(append);
     }
   }
 
-  // 1-Tap CME Slide & Vancouver Citation Formatter
   function copyCMEByIndex(idx) {
     const s = studies[idx];
     if (s) copyCMEObject(s);
@@ -1564,7 +1737,6 @@
     copyText(slideBlock, '✓ Vancouver Citation & CME Slide Summary Copied!');
   }
 
-  // Side-by-Side Comparison Matrix Logic
   function toggleCompare(idx) {
     const s = studies[idx];
     if (!s) return;
@@ -1775,9 +1947,10 @@
   }
 
   function handleFetchError(append) {
-    const cached = JSON.parse(localStorage.getItem('obgyn_universal_cache_v2') || '[]');
+    const cached = JSON.parse(localStorage.getItem('obgyn_desk_cache_v1') || '[]');
     if (cached.length && !append) {
       studies = cached;
+      renderEvidenceSnapshot(studies, 'Cached Clinical Briefing');
       renderList(`Offline cache • Showing ${cached.length} studies`);
     } else {
       document.getElementById('statusText').textContent = 'Connection timed out';
@@ -1794,7 +1967,7 @@
     document.getElementById('statusText').textContent = statusLabel;
     const wrap = document.getElementById('cardsList');
     if (!studies.length) {
-      wrap.innerHTML = '<div class="empty">No matching trials found. Try turning off <strong>India Cohort</strong> or using broader keywords.</div>';
+      wrap.innerHTML = '<div class="empty">No matching trials found. Try turning off <strong>India Cohort</strong> or tapping another OPD Clinical Briefing above.</div>';
       return;
     }
 
@@ -1810,7 +1983,7 @@
       const accessBadge = s.kind === 'registry'
         ? (s.isOpenAccess ? `<span class="badge b-oa">Results Posted</span>` : '')
         : (s.isOpenAccess
-            ? `<span class="badge b-oa">Free Full Text</span>`
+            ? `<span class="badge b-oa">Full Paper In-App</span>`
             : `<span class="badge b-paywall">Journal Indexed</span>`);
 
       return `
@@ -1872,6 +2045,8 @@
 
   function chooseSpecialty(id) {
     activeSpec = id;
+    document.getElementById('searchInput').value = '';
+    document.getElementById('clearBtn').style.display = 'none';
     renderChips();
     runSearch(false);
   }
@@ -1884,9 +2059,10 @@
       const found = studies.find(x => x.id === id);
       if (found) savedList.unshift(found);
     }
-    localStorage.setItem('obgyn_universal_saved_v2', JSON.stringify(savedList));
+    localStorage.setItem('obgyn_desk_saved_v1', JSON.stringify(savedList));
     if (activeSpec === 'saved') {
       studies = savedList;
+      renderEvidenceSnapshot(studies, 'Saved Physician Library');
       renderList(`Showing ${savedList.length} saved studies`);
     } else {
       renderList(document.getElementById('statusText').textContent);
@@ -1903,7 +2079,7 @@
       `_${s.subtitle}_ (${s.statusBadge})`,
       s.highlight ? `\n*Key Highlight:* ${s.highlight}` : '',
       `\nFull Record: ${s.primaryUrl}`,
-      `Universal Trials Hub: ${window.location.origin + window.location.pathname}`
+      `Clinical Desk: ${window.location.origin + window.location.pathname}`
     ].filter(Boolean).join('\n');
 
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
@@ -1918,7 +2094,7 @@
   document.getElementById('searchForm').addEventListener('submit', (e) => {
     e.preventDefault();
     if (activeSpec === 'saved') {
-      activeSpec = 'all';
+      activeSpec = 'today';
       renderChips();
     }
     runSearch(false);
@@ -1938,7 +2114,7 @@
   ['sortSelect', 'accessSelect', 'yearSelect'].forEach(id => {
     document.getElementById(id).addEventListener('change', () => {
       if (activeSpec === 'saved') {
-        activeSpec = 'all';
+        activeSpec = 'today';
         renderChips();
       }
       runSearch(false);
@@ -1949,8 +2125,11 @@
 
   document.getElementById('resetBtn').addEventListener('click', () => {
     activeMode = 'published';
-    activeSpec = 'all';
+    activeSpec = 'today';
     indiaOnly = false;
+    const indBtn = document.getElementById('indiaToggleBtn');
+    indBtn.classList.remove('active');
+    indBtn.textContent = '🇮🇳 India Cohort';
     document.getElementById('searchInput').value = '';
     document.getElementById('clearBtn').style.display = 'none';
     document.getElementById('sortSelect').value = 'P_PDATE_D desc';
