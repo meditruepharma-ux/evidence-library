@@ -1,0 +1,54 @@
+[
+  {
+    "id": "pmid-24494987",
+    "pmid": "24494987",
+    "brand": "Suprafol Plus",
+    "category": "Antenatal Care",
+    "active": "(6S)-5-MTHF Glucosamine Salt vs. Folic Acid",
+    "title": "Folate, folic acid and 5-methyltetrahydrofolate are not the same thing",
+    "journal": "Xenobiotica, 2014; 44(5): 480-488",
+    "design": "Clinical pharmacokinetic & metabolic review",
+    "question": "Why does (6S)-5-MTHF glucosamine salt outperform synthetic folic acid in maternal supplementation?",
+    "outcome": "Directly enters cellular one-carbon methylation without DHFR/MTHFR enzymatic conversion, avoiding unmetabolized folic acid (UMFA).",
+    "rationale": "Bypasses MTHFR bottlenecks for reliable homocysteine clearance and neural tube support."
+  },
+  {
+    "id": "pmid-38469011",
+    "pmid": "38469011",
+    "brand": "Novaseed M",
+    "category": "PCOS & Ovulation",
+    "active": "Myo-Inositol",
+    "title": "The Effectiveness of Myo-Inositol in Women With Polycystic Ovary Syndrome: A Prospective Clinical Study",
+    "journal": "Cureus, 2024; 16(2): e53951",
+    "design": "Prospective clinical study in Indian PCOS patients (n = 90, 6 months)",
+    "question": "Does Myo-Inositol restore menstrual cyclicity and improve insulin resistance in Indian women with PCOS?",
+    "outcome": "69% restored menstrual regularity (79% among amenorrheic women), with significant reductions in LH/FSH ratio (p < 0.001) and HOMA-IR (p = 0.041).",
+    "rationale": "Acts as an intracellular insulin second messenger to restore ovarian FSH signaling and ovulatory function."
+  },
+  {
+    "id": "pmid-39853623",
+    "pmid": "39853623",
+    "brand": "Apoferix",
+    "category": "Iron & Anemia",
+    "active": "Liposomal Ferric Pyrophosphate",
+    "title": "Effectiveness and Safety of Liposomal Ferric Pyrophosphate vs. Ferrous Sulfate for Iron Prophylaxis: A Randomized Controlled Trial",
+    "journal": "Indian Journal of Pediatrics, 2025; 92(4): 423",
+    "design": "Randomized controlled trial vs. conventional ferrous sulfate",
+    "question": "How does liposomal ferric pyrophosphate compare against standard ferrous sulfate for efficacy and GI tolerability?",
+    "outcome": "Demonstrated effective hemoglobin maintenance with markedly superior gastrointestinal tolerability and adherence over conventional iron salts.",
+    "rationale": "Phospholipid bilayer encapsulation protects iron from gastric irritation and enhances mucosal uptake."
+  },
+  {
+    "id": "pmid-16777920",
+    "pmid": "16777920",
+    "brand": "Epitheliz",
+    "category": "GI Mucosal Repair",
+    "active": "Zinc L-Carnosine",
+    "title": "Zinc carnosine, a health food supplement that stabilises small bowel integrity and stimulates gut repair processes",
+    "journal": "Gut, 2007; 56(2): 168-175",
+    "design": "Randomized crossover human permeability trial (n = 10) + epithelial repair assays",
+    "question": "Does Zinc L-Carnosine protect gastrointestinal mucosal integrity against NSAID-induced gut injury?",
+    "outcome": "Prevented the 3-fold rise in gut permeability seen in placebo (p < 0.01) and stimulated a 3-fold increase in epithelial cell migration and proliferation.",
+    "rationale": "Adheres selectively to damaged mucosa to accelerate tight-junction restoration without altering gastric acid pH."
+  }
+]
