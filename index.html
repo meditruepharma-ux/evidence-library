@@ -281,12 +281,13 @@
     }
     .meta {
       font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 8px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
     }
     .authors {
       font-size: 11.5px;
-      color: #475569;
+      color: #64748b;
       margin-bottom: 9px;
     }
     .highlight-box {
@@ -428,7 +429,6 @@
 </header>
 
 <div class="container">
-  <!-- 4 Live Database Modes -->
   <div class="mode-tabs">
     <button class="mode-btn active" data-mode="published" onclick="setMode('published')">Published<br>Trials &amp; PMC</button>
     <button class="mode-btn" data-mode="ongoing" onclick="setMode('ongoing')">Ongoing<br>Trials (Live)</button>
@@ -436,7 +436,6 @@
     <button class="mode-btn" data-mode="preprints" onclick="setMode('preprints')">Latest<br>Preprints</button>
   </div>
 
-  <!-- 12 External Registries & Top OB/GYN Journals Launcher -->
   <div class="portal-box">
     <button type="button" class="portal-toggle" id="portalToggleBtn">
       <span>Search Across All 12 Global Registries &amp; Top OB/GYN Journals ↗</span>
@@ -445,10 +444,8 @@
     <div class="portal-grid" id="portalGrid"></div>
   </div>
 
-  <!-- Specialty Chips -->
   <div class="chips" id="topicChips"></div>
 
-  <!-- Filters (Shown for Published & Preprint Modes) -->
   <div class="controls-grid" id="pubControls">
     <select id="sortSelect" aria-label="Sort studies">
       <option value="P_PDATE_D desc">Sort: Newest First</option>
@@ -486,6 +483,8 @@
 </footer>
 
 <script>
+  const CURRENT_YEAR = new Date().getFullYear();
+
   const SPECIALTIES = [
     {
       id: 'all',
@@ -537,11 +536,11 @@
     }
   ];
 
-  let activeMode = 'published'; // published | ongoing | completed | preprints
+  let activeMode = 'published';
   let activeSpec = 'all';
   let studies = [];
   let nextToken = '';
-  let savedList = JSON.parse(localStorage.getItem('obgyn_global_saved_v2') || '[]');
+  let savedList = JSON.parse(localStorage.getItem('obgyn_global_saved_v3') || '[]');
 
   const esc = (s) => String(s || '')
     .replace(/&/g, '&amp;')
@@ -551,9 +550,15 @@
     .replace(/'/g, '&#39;');
 
   const cleanHtml = (h) => {
+    const spaced = String(h || '')
+      .replace(/<\/(h[1-6]|title|sec|p|div|li|br)>/gi, ': ')
+      .replace(/<[^>]+>/g, ' ');
     const d = document.createElement('div');
-    d.innerHTML = String(h || '');
-    return (d.textContent || d.innerText || '').replace(/\s+/g, ' ').trim();
+    d.innerHTML = spaced;
+    return (d.textContent || d.innerText || '')
+      .replace(/\s*:\s*:\s*/g, ': ')
+      .replace(/\s+/g, ' ')
+      .trim();
   };
 
   function getActiveTopicKeyword() {
@@ -678,8 +683,8 @@
     }
 
     if (accessVal === 'FREE') parts.push('OPEN_ACCESS:Y');
-    if (yearVal === 'LATEST') parts.push('PUB_YEAR:[2025 TO 2026]');
-    else if (yearVal === '5Y') parts.push('PUB_YEAR:[2021 TO 2026]');
+    if (yearVal === 'LATEST') parts.push(`FIRST_PDATE:[2025-01-01 TO ${CURRENT_YEAR}-12-31]`);
+    else if (yearVal === '5Y') parts.push(`FIRST_PDATE:[2021-01-01 TO ${CURRENT_YEAR}-12-31]`);
     else if (yearVal === 'CLASSIC') parts.push('PUB_YEAR:[1980 TO 2020]');
 
     const cursor = append && nextToken ? nextToken : '*';
@@ -698,6 +703,21 @@
         const pmid = item.pmid || '';
         const fullAbs = cleanHtml(item.abstractText);
         const conclMatch = fullAbs.match(/(?:Conclusions?|Results?|Main Findings?|Interpretation)\s*:\s*(.{45,460}?\.)/i);
+
+        const jTitle = (item.journalInfo && item.journalInfo.journal && (item.journalInfo.journal.title || item.journalInfo.journal.medlineAbbreviation))
+          || item.journalTitle
+          || (item.bookOrReportDetails && item.bookOrReportDetails.publisher)
+          || 'Indexed Medical Journal';
+
+        const epubYear = (item.firstPublicationDate || '').slice(0, 4);
+        const printYear = String(item.pubYear || '');
+        let yearLabel = '';
+        if (printYear && Number(printYear) > CURRENT_YEAR) {
+          yearLabel = `Epub ${epubYear || CURRENT_YEAR} (${printYear} Advance Issue)`;
+        } else if (printYear) {
+          yearLabel = printYear;
+        }
+
         return {
           kind: 'literature',
           id: pmid ? `pmid-${pmid}` : `epmc-${item.id}`,
@@ -706,9 +726,11 @@
           doi: item.doi || '',
           citedBy: Number(item.citedByCount || 0),
           isOpenAccess: item.isOpenAccess === 'Y',
-          statusBadge: activeMode === 'preprints' ? 'Preprint (medRxiv/bioRxiv)' : (item.firstPublicationDate || item.pubYear || 'Published'),
-          title: cleanHtml(item.title),
-          subtitle: `${item.journalTitle || 'Peer-Reviewed Journal'}${item.pubYear ? ' • ' + item.pubYear : ''}`,
+          statusBadge: activeMode === 'preprints'
+            ? `Preprint • ${item.firstPublicationDate || epubYear || CURRENT_YEAR}`
+            : `Epub ${item.firstPublicationDate || printYear || 'Published'}`,
+          title: cleanHtml(item.title).replace(/\.$/, ''),
+          subtitle: `${jTitle}${yearLabel ? ' • ' + yearLabel : ''}`,
           authors: item.authorString || '',
           fullText: fullAbs || 'Abstract indexed. Open PubMed or Free Full Text below to read the complete study.',
           highlight: conclMatch ? conclMatch[1].trim() : '',
@@ -723,7 +745,7 @@
       });
 
       studies = append ? [...studies, ...mapped] : mapped;
-      if (!append) localStorage.setItem('obgyn_global_cache_v2', JSON.stringify(studies));
+      if (!append) localStorage.setItem('obgyn_global_cache_v3', JSON.stringify(studies));
 
       const hasMore = newCursor && newCursor !== cursor && studies.length < hitCount;
       nextToken = newCursor;
@@ -810,7 +832,7 @@
   }
 
   function handleFetchError(append) {
-    const cached = JSON.parse(localStorage.getItem('obgyn_global_cache_v2') || '[]');
+    const cached = JSON.parse(localStorage.getItem('obgyn_global_cache_v3') || '[]');
     if (cached.length && !append) {
       studies = cached;
       renderList(`Offline cache • Showing ${cached.length} studies`);
@@ -902,7 +924,7 @@
       const found = studies.find(x => x.id === id);
       if (found) savedList.unshift(found);
     }
-    localStorage.setItem('obgyn_global_saved_v2', JSON.stringify(savedList));
+    localStorage.setItem('obgyn_global_saved_v3', JSON.stringify(savedList));
     if (activeSpec === 'saved') {
       studies = savedList;
       renderList(`Showing ${savedList.length} saved studies`);
