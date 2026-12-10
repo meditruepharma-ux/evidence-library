@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live Clinical Evidence Radar | Meditrue Pharmaceuticals</title>
+  <title>OB/GYN, Infertility & IVF Clinical Trials Radar</title>
   <style>
     :root {
       --primary: #0f4c81;
-      --primary-dark: #093256;
+      --primary-dark: #082f52;
       --accent: #0d9488;
-      --bg: #f4f7fa;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #1e293b;
+      --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --highlight-bg: #f0fdfa;
       --whatsapp: #16a34a;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,80 +27,80 @@
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 16px 16px 18px;
+      padding: 15px 15px 16px;
       position: sticky;
       top: 0;
-      z-index: 20;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.14);
+      z-index: 30;
+      box-shadow: 0 2px 12px rgba(8, 47, 82, 0.18);
     }
-    .top-row {
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
-    .brand-eyebrow {
-      font-size: 11px;
+    .eyebrow {
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
-      color: #93c5fd;
+      color: #bae6fd;
     }
-    .live-pill {
+    .live-badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: rgba(16, 185, 129, 0.2);
+      background: rgba(16, 185, 129, 0.22);
       border: 1px solid rgba(110, 231, 183, 0.45);
       color: #a7f3d0;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 99px;
     }
-    .live-dot {
+    .dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
       background: #34d399;
     }
     header h1 {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
-      margin-bottom: 11px;
+      margin-bottom: 10px;
     }
-    .search-wrap {
+    .search-row {
       display: flex;
-      gap: 8px;
+      gap: 7px;
     }
-    .input-box {
+    .input-wrap {
       position: relative;
       flex: 1;
     }
     #searchInput {
       width: 100%;
-      padding: 10px 34px 10px 13px;
+      padding: 10px 32px 10px 12px;
       border-radius: 10px;
       border: none;
-      font-size: 14.5px;
-      outline: none;
+      font-size: 14px;
       background: #fff;
       color: var(--text);
+      outline: none;
     }
-    #clearSearch {
+    #clearBtn {
       position: absolute;
-      right: 9px;
+      right: 8px;
       top: 50%;
       transform: translateY(-50%);
-      background: #e2e8f0;
       border: none;
+      background: #e2e8f0;
+      color: var(--text);
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      width: 21px;
-      height: 21px;
-      font-size: 12px;
+      font-size: 11px;
       cursor: pointer;
       display: none;
-      color: var(--text);
     }
     #searchBtn {
       background: var(--accent);
@@ -112,12 +111,11 @@
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
     }
     .container {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 13px 14px 0;
+      padding: 12px 13px 0;
     }
     .chips {
       display: flex;
@@ -144,37 +142,48 @@
       color: #fff;
       border-color: var(--primary);
     }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    select {
+      width: 100%;
+      padding: 8px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+    }
     .status-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 12px;
       color: var(--muted);
-      margin-bottom: 11px;
-      flex-wrap: wrap;
-      gap: 6px;
+      margin-bottom: 10px;
+      gap: 8px;
     }
-    .reset-link {
-      color: var(--primary);
-      font-weight: 600;
-      text-decoration: underline;
-      cursor: pointer;
+    .reset-btn {
       background: none;
       border: none;
+      color: var(--primary);
+      font-weight: 700;
       font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 15px;
-      margin-bottom: 13px;
+      margin-bottom: 12px;
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
-      scroll-margin-top: 130px;
-    }
-    .card.highlighted {
-      border: 2px solid var(--accent);
-      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
     }
     .badges {
       display: flex;
@@ -185,52 +194,66 @@
     .badge {
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 2.5px 8px;
       border-radius: 6px;
     }
-    .badge-date { background: #ecfdf5; color: #047857; }
-    .badge-oa { background: #e0f2fe; color: #0369a1; }
-    .badge-brand { background: #ede9fe; color: #5b21b6; }
-    .badge-pmid { background: #fef3c7; color: #92400e; }
-    .study-title {
+    .b-date { background: #ecfdf5; color: #047857; }
+    .b-cited { background: #fef3c7; color: #92400e; }
+    .b-oa { background: #e0f2fe; color: #0369a1; }
+    .b-pmid { background: #f1f5f9; color: #475569; }
+    .title {
       font-size: 15.5px;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 4px;
       line-height: 1.38;
+      margin-bottom: 4px;
     }
     .meta {
       font-size: 12px;
       color: var(--muted);
+      margin-bottom: 9px;
+    }
+    .authors {
+      font-size: 11.5px;
+      color: #475569;
       margin-bottom: 10px;
     }
-    .abstract-box {
+    .highlight-box {
+      background: #f0fdfa;
+      border-left: 3.5px solid var(--accent);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 9px;
+    }
+    .abs-box {
       background: #f8fafc;
-      border-left: 3.5px solid var(--primary);
-      padding: 10px 12px;
+      border-left: 3.5px solid #94a3b8;
+      padding: 9px 11px;
       border-radius: 8px;
       font-size: 13px;
       color: #334155;
-      margin-bottom: 10px;
     }
-    .outcome-box {
-      background: var(--highlight-bg);
-      border-left: 3.5px solid var(--accent);
-      padding: 10px 12px;
-      border-radius: 8px;
-      margin: 9px 0;
-      font-size: 13px;
-    }
-    .block-label {
+    .lbl {
+      display: block;
       font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: var(--muted);
-      display: block;
       margin-bottom: 2px;
     }
-    .outcome-box .block-label { color: #0f766e; }
+    .highlight-box .lbl { color: #0f766e; }
+    .toggle-abs {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 6px;
+      cursor: pointer;
+      padding: 0;
+    }
     .actions {
       display: flex;
       gap: 7px;
@@ -241,7 +264,7 @@
     .btn {
       flex: 1;
       text-align: center;
-      padding: 8px 8px;
+      padding: 8px 6px;
       border-radius: 8px;
       font-size: 12.5px;
       font-weight: 600;
@@ -251,7 +274,7 @@
       background: #fff;
       color: var(--text);
     }
-    .btn-pubmed {
+    .btn-pub {
       background: #eff6ff;
       color: var(--primary);
       border-color: #bfdbfe;
@@ -261,43 +284,57 @@
       color: #fff;
       border-color: var(--whatsapp);
     }
-    .btn-star.saved {
+    .btn-save.saved {
       background: #fef9c3;
       border-color: #fde047;
       color: #854d0e;
     }
-    .skeleton {
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 14px;
+    }
+    #loadMoreBtn {
+      background: #fff;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 22px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .skel {
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
+      padding: 15px;
       margin-bottom: 12px;
     }
-    .skel-line {
+    .skel-bar {
       height: 12px;
       background: #e2e8f0;
       border-radius: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       animation: pulse 1.2s infinite ease-in-out;
     }
     @keyframes pulse {
-      0%, 100% { opacity: 0.55; }
+      0%, 100% { opacity: 0.5; }
       50% { opacity: 1; }
     }
     .empty {
-      text-align: center;
-      padding: 32px 16px;
-      color: var(--muted);
       background: #fff;
-      border-radius: 12px;
       border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px 16px;
+      text-align: center;
+      color: var(--muted);
       font-size: 13.5px;
     }
     footer {
       text-align: center;
       font-size: 11.5px;
       color: var(--muted);
-      margin-top: 22px;
+      margin-top: 24px;
       padding: 0 16px;
     }
   </style>
@@ -305,15 +342,15 @@
 <body>
 
 <header>
-  <div class="top-row">
-    <span class="brand-eyebrow">Meditrue Medical Affairs</span>
-    <span class="live-pill"><span class="live-dot"></span>LIVE PUBMED FEED</span>
+  <div class="top-bar">
+    <span class="eyebrow">Women's Health &amp; Reproductive Medicine</span>
+    <span class="live-badge"><span class="dot"></span>PUBMED / PMC LIVE</span>
   </div>
-  <h1>Clinical Trials &amp; Evidence Radar</h1>
-  <form class="search-wrap" id="searchForm">
-    <div class="input-box">
-      <input type="search" id="searchInput" placeholder="Search any condition, drug, molecule, PMID..." />
-      <button type="button" id="clearSearch" aria-label="Clear search">✕</button>
+  <h1>OB/GYN, Infertility &amp; IVF Trials Radar</h1>
+  <form class="search-row" id="searchForm">
+    <div class="input-wrap">
+      <input type="search" id="searchInput" placeholder="Search IVF, PCOS, RPL, letrozole, AMH, PMID..." />
+      <button type="button" id="clearBtn" aria-label="Clear">✕</button>
     </div>
     <button type="submit" id="searchBtn">Search</button>
   </form>
@@ -321,53 +358,81 @@
 
 <div class="container">
   <div class="chips" id="topicChips"></div>
-  <div class="status-bar">
-    <span id="statusText">Fetching latest peer-reviewed trials...</span>
-    <button class="reset-link" id="resetBtn" style="display:none;">Reset to Latest Feed</button>
+
+  <div class="controls-grid">
+    <select id="sortSelect" aria-label="Sort studies">
+      <option value="P_PDATE_D desc">Sort: Newest First</option>
+      <option value="CITED desc">Sort: Most Cited (Classic)</option>
+      <option value="RELEVANCE">Sort: Best Match</option>
+    </select>
+
+    <select id="yearSelect" aria-label="Filter by year">
+      <option value="ALL">Years: All (1980–2026)</option>
+      <option value="LATEST">Years: 2025–2026</option>
+      <option value="5Y">Years: Last 5 Years</option>
+      <option value="CLASSIC">Years: Pre-2020 (Classic)</option>
+    </select>
+
+    <select id="typeSelect" aria-label="Study type">
+      <option value="TRIALS">Type: Trials &amp; Reviews</option>
+      <option value="RCT">Type: RCTs Only</option>
+      <option value="META">Type: Meta-Analyses</option>
+      <option value="ALL">Type: All Publications</option>
+    </select>
   </div>
+
+  <div class="status-bar">
+    <span id="statusText">Loading clinical trials...</span>
+    <button class="reset-btn" id="resetBtn" style="display:none;">Reset Filters</button>
+  </div>
+
   <div id="cardsList"></div>
+
+  <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+    <button id="loadMoreBtn">Load Older / More Studies</button>
+  </div>
 </div>
 
 <footer>
-  Live indexing via Europe PMC / PubMed • Curated for Physicians by Meditrue Pharmaceuticals
+  Real-time peer-reviewed literature search via Europe PMC &amp; PubMed • Clinical utility by Meditrue Pharmaceuticals
 </footer>
 
 <script>
-  const TOPICS = [
+  const SPECIALTIES = [
     {
-      id: 'latest',
-      label: 'Latest Clinical Trials',
-      query: '(pregnancy OR "polycystic ovary" OR "iron deficiency anemia" OR "peripheral neuropathy" OR "mucosal repair" OR "methyltetrahydrofolate")'
+      id: 'all',
+      label: 'All OB/GYN & IVF',
+      query: '("in vitro fertilization" OR IVF OR infertility OR "polycystic ovary syndrome" OR "recurrent pregnancy loss" OR endometriosis OR preeclampsia OR "antenatal care")'
     },
     {
-      id: 'anc',
-      label: 'Antenatal & OB/GYN',
-      query: '(pregnancy OR preeclampsia OR "gestational diabetes" OR "neural tube" OR methyltetrahydrofolate OR choline)'
+      id: 'ivf',
+      label: 'IVF & ART',
+      query: '("in vitro fertilization" OR IVF OR ICSI OR "embryo transfer" OR "ovarian stimulation" OR "poor ovarian response" OR "luteal phase support")'
     },
     {
       id: 'pcos',
-      label: 'PCOS & Fertility',
-      query: '("polycystic ovary syndrome" OR PCOS OR ovulation OR "myo-inositol" OR "d-chiro-inositol")'
+      label: 'PCOS & Ovulation',
+      query: '("polycystic ovary syndrome" OR PCOS OR "ovulation induction" OR letrozole OR "myo-inositol" OR "anti-mullerian hormone")'
     },
     {
-      id: 'anemia',
-      label: 'Iron & Anemia',
-      query: '("iron deficiency anemia" OR "ferric pyrophosphate" OR lactoferrin OR "maternal anemia")'
+      id: 'rpl',
+      label: 'Recurrent Loss & Implantation',
+      query: '("recurrent pregnancy loss" OR "recurrent miscarriage" OR "recurrent implantation failure" OR thrombophilia OR homocysteine)'
     },
     {
-      id: 'neuro',
-      label: 'Neuropathy & Sleep',
-      query: '("peripheral neuropathy" OR "diabetic neuropathy" OR "magnesium bisglycinate" OR "pyridoxal 5-phosphate")'
+      id: 'endo',
+      label: 'Endometriosis & Adenomyosis',
+      query: '(endometriosis OR adenomyosis OR endometrioma OR dienogest)'
     },
     {
-      id: 'gut',
-      label: 'GI & Mucosal',
-      query: '("zinc carnosine" OR "gastric mucosa" OR "intestinal permeability" OR mucositis OR glutamine)'
+      id: 'anc',
+      label: 'High-Risk Pregnancy & ANC',
+      query: '(preeclampsia OR "gestational diabetes" OR "fetal growth restriction" OR "maternal anemia" OR "preterm birth" OR "neural tube")'
     },
     {
-      id: 'curated',
-      label: 'Curated Briefs',
-      query: ''
+      id: 'male',
+      label: 'Male Infertility',
+      query: '("male infertility" OR "sperm DNA fragmentation" OR oligoasthenoteratozoospermia OR azoospermia OR varicocele)'
     },
     {
       id: 'saved',
@@ -376,295 +441,319 @@
     }
   ];
 
-  let activeTopic = 'latest';
-  let brandFilter = '';
-  let currentStudies = [];
-  let savedStudies = JSON.parse(localStorage.getItem('meditrue_saved_studies_v2') || '[]');
+  let activeSpec = 'all';
+  let studies = [];
+  let nextCursor = '*';
+  let lastQueryBuilt = '';
+  let savedList = JSON.parse(localStorage.getItem('obgyn_radar_saved_v1') || '[]');
 
-  const esc = (str) => String(str || '')
+  const esc = (s) => String(s || '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
-  const stripTags = (html) => {
-    const tmp = document.createElement('div');
-    tmp.innerHTML = String(html || '');
-    return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
+  const cleanHtml = (h) => {
+    const d = document.createElement('div');
+    d.innerHTML = String(h || '');
+    return (d.textContent || d.innerText || '').replace(/\s+/g, ' ').trim();
   };
 
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('brand') || params.get('product')) {
-    brandFilter = (params.get('brand') || params.get('product')).trim();
-    activeTopic = 'curated';
-  }
-
   function renderChips() {
-    const wrap = document.getElementById('topicChips');
-    wrap.innerHTML = TOPICS.map(t => `
-      <button class="chip ${activeTopic === t.id ? 'active' : ''}"
-              onclick="selectTopic('${t.id}')">${esc(t.label)}</button>
+    document.getElementById('topicChips').innerHTML = SPECIALTIES.map(sp => `
+      <button class="chip ${activeSpec === sp.id ? 'active' : ''}"
+              onclick="chooseSpecialty('${sp.id}')">${esc(sp.label)}</button>
     `).join('');
   }
 
   function showSkeletons() {
+    document.getElementById('loadMoreWrap').style.display = 'none';
     document.getElementById('cardsList').innerHTML = [1, 2, 3].map(() => `
-      <div class="skeleton">
-        <div class="skel-line" style="width:45%"></div>
-        <div class="skel-line" style="width:92%;height:16px"></div>
-        <div class="skel-line" style="width:78%"></div>
-        <div class="skel-line" style="width:100%;height:54px"></div>
+      <div class="skel">
+        <div class="skel-bar" style="width:42%"></div>
+        <div class="skel-bar" style="width:94%;height:16px"></div>
+        <div class="skel-bar" style="width:72%"></div>
+        <div class="skel-bar" style="width:100%;height:56px"></div>
       </div>
     `).join('');
   }
 
-  async function selectTopic(topicId) {
-    activeTopic = topicId;
-    if (topicId !== 'curated') brandFilter = '';
-    renderChips();
+  function buildQuery() {
+    const userQ = document.getElementById('searchInput').value.trim();
+    const spec = SPECIALTIES.find(s => s.id === activeSpec) || SPECIALTIES[0];
+    const yearVal = document.getElementById('yearSelect').value;
+    const typeVal = document.getElementById('typeSelect').value;
 
-    const customQ = document.getElementById('searchInput').value.trim();
-    if (topicId === 'saved') {
-      currentStudies = savedStudies;
-      renderStudies(currentStudies, `Showing ${savedStudies.length} bookmarked studies`);
-      return;
-    }
-    if (topicId === 'curated') {
-      await loadCuratedTrials();
-      return;
+    let parts = [];
+    if (userQ) {
+      parts.push(`(${userQ})`);
+    } else {
+      parts.push(spec.query);
     }
 
-    const topicObj = TOPICS.find(t => t.id === topicId) || TOPICS[0];
-    const searchTerm = customQ ? `(${customQ})` : topicObj.query;
-    await fetchLiveTrials(searchTerm, customQ ? `Live results for "${customQ}"` : `${topicObj.label} (Newest First)`);
+    if (yearVal === 'LATEST') parts.push('PUB_YEAR:[2025 TO 2026]');
+    else if (yearVal === '5Y') parts.push('PUB_YEAR:[2021 TO 2026]');
+    else if (yearVal === 'CLASSIC') parts.push('PUB_YEAR:[1980 TO 2020]');
+
+    if (typeVal === 'TRIALS') {
+      parts.push('(PUB_TYPE:"Clinical Trial" OR PUB_TYPE:"Randomized Controlled Trial" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Multicenter Study")');
+    } else if (typeVal === 'RCT') {
+      parts.push('PUB_TYPE:"Randomized Controlled Trial"');
+    } else if (typeVal === 'META') {
+      parts.push('(PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Systematic Review")');
+    }
+
+    return parts.join(' AND ');
   }
 
-  async function fetchLiveTrials(baseQuery, labelText) {
-    showSkeletons();
-    document.getElementById('statusText').textContent = 'Querying live PubMed / Europe PMC trials...';
-    document.getElementById('resetBtn').style.display =
-      (activeTopic !== 'latest' || document.getElementById('searchInput').value.trim()) ? 'inline' : 'none';
+  async function runSearch(append = false) {
+    if (activeSpec === 'saved') {
+      studies = savedList;
+      document.getElementById('loadMoreWrap').style.display = 'none';
+      renderList(`Showing ${savedList.length} saved studies`);
+      return;
+    }
 
-    const trialFilter = 'AND (PUB_TYPE:"Clinical Trial" OR PUB_TYPE:"Randomized Controlled Trial" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Systematic Review")';
-    const urls = [
-      `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(baseQuery + ' ' + trialFilter)}&format=json&resultType=core&sort=P_PDATE_D%20desc&pageSize=15`,
-      `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(baseQuery)}&format=json&resultType=core&sort=P_PDATE_D%20desc&pageSize=15`
-    ];
+    if (!append) {
+      nextCursor = '*';
+      studies = [];
+      showSkeletons();
+    } else {
+      document.getElementById('loadMoreBtn').textContent = 'Loading more...';
+    }
+
+    const q = buildQuery();
+    lastQueryBuilt = q;
+    const sortVal = document.getElementById('sortSelect').value;
+    const sortParam = sortVal === 'RELEVANCE' ? '' : `&sort=${encodeURIComponent(sortVal)}`;
+
+    const isFiltered = activeSpec !== 'all' ||
+      document.getElementById('searchInput').value.trim() !== '' ||
+      document.getElementById('yearSelect').value !== 'ALL' ||
+      document.getElementById('typeSelect').value !== 'TRIALS' ||
+      sortVal !== 'P_PDATE_D desc';
+    document.getElementById('resetBtn').style.display = isFiltered ? 'inline' : 'none';
+
+    const url = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(q)}&format=json&resultType=core${sortParam}&cursorMark=${encodeURIComponent(nextCursor)}&pageSize=15`;
 
     try {
-      let results = [];
-      for (const url of urls) {
-        const res = await fetch(url);
-        if (!res.ok) continue;
-        const data = await res.json();
-        const list = (data.resultList && data.resultList.result) || [];
-        if (list.length > 0) {
-          results = list;
-          break;
-        }
-      }
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('API error');
+      const data = await res.json();
+      const hitCount = data.hitCount || 0;
+      const items = (data.resultList && data.resultList.result) || [];
+      const newCursor = data.nextCursorMark || '';
 
-      currentStudies = results.map(item => {
-        const pmid = item.pmid || item.id || '';
-        const cleanAbs = stripTags(item.abstractText);
-        const conclusionMatch = cleanAbs.match(/(?:Conclusions?|Results?|Interpretation)\s*:\s*(.{40,420}?\.)/i);
-        const summary = cleanAbs
-          ? (cleanAbs.length > 340 ? cleanAbs.slice(0, 340).trim() + '...' : cleanAbs)
-          : 'Abstract indexed on PubMed. Tap PubMed or Full Text below to inspect complete clinical endpoints.';
-
+      const mapped = items.map(item => {
+        const pmid = item.pmid || '';
+        const fullAbs = cleanHtml(item.abstractText);
+        const conclMatch = fullAbs.match(/(?:Conclusions?|Results?|Main Findings?|Interpretation)\s*:\s*(.{45,460}?\.)/i);
         return {
           id: pmid ? `pmid-${pmid}` : `epmc-${item.id}`,
           pmid: pmid,
           pmcid: item.pmcid || '',
           doi: item.doi || '',
+          citedBy: Number(item.citedByCount || 0),
           isOpenAccess: item.isOpenAccess === 'Y',
-          pubDate: item.firstPublicationDate || item.pubYear || 'Recent',
-          title: stripTags(item.title),
-          journal: `${item.journalTitle || 'Peer-Reviewed Journal'} (${item.pubYear || ''})`,
+          pubDate: item.firstPublicationDate || item.pubYear || 'Indexed',
+          pubYear: item.pubYear || '',
+          title: cleanHtml(item.title),
+          journal: `${item.journalTitle || 'Peer-Reviewed Journal'}${item.pubYear ? ' • ' + item.pubYear : ''}`,
           authors: item.authorString || '',
-          abstractSummary: summary,
-          keyConclusion: conclusionMatch ? conclusionMatch[1].trim() : '',
-          isCurated: false
+          fullAbstract: fullAbs || 'Abstract not provided by publisher. Open PubMed or Full Text link below to view the record.',
+          conclusion: conclMatch ? conclMatch[1].trim() : ''
         };
       });
 
-      localStorage.setItem('meditrue_last_live_cache', JSON.stringify(currentStudies));
-      renderStudies(currentStudies, `${labelText} • ${currentStudies.length} studies`);
+      studies = append ? [...studies, ...mapped] : mapped;
+      if (!append) {
+        localStorage.setItem('obgyn_radar_last_cache', JSON.stringify(studies));
+      }
+
+      const hasMore = newCursor && newCursor !== nextCursor && studies.length < hitCount;
+      nextCursor = newCursor;
+      document.getElementById('loadMoreWrap').style.display = hasMore ? 'block' : 'none';
+      document.getElementById('loadMoreBtn').textContent = 'Load Older / More Studies';
+
+      const userQ = document.getElementById('searchInput').value.trim();
+      const specObj = SPECIALTIES.find(s => s.id === activeSpec);
+      const label = userQ
+        ? `Found ${hitCount.toLocaleString()} studies for "${userQ}"`
+        : `${specObj.label} • ${hitCount.toLocaleString()} indexed studies`;
+      renderList(label);
     } catch (err) {
-      const cached = JSON.parse(localStorage.getItem('meditrue_last_live_cache') || '[]');
-      if (cached.length) {
-        currentStudies = cached;
-        renderStudies(currentStudies, `Offline mode • Showing ${cached.length} cached trials`);
+      const cached = JSON.parse(localStorage.getItem('obgyn_radar_last_cache') || '[]');
+      if (cached.length && !append) {
+        studies = cached;
+        renderList(`Offline cache • Showing ${cached.length} studies`);
       } else {
         document.getElementById('cardsList').innerHTML =
-          '<div class="empty">Unable to reach live PubMed feed right now. Check internet connection or switch to <strong>Curated Briefs</strong>.</div>';
+          '<div class="empty">Unable to reach PubMed right now. Please check your internet connection and tap Search again.</div>';
       }
     }
   }
 
-  async function loadCuratedTrials() {
-    showSkeletons();
-    document.getElementById('resetBtn').style.display = 'inline';
-    try {
-      const res = await fetch('./trials.json?v=' + Date.now());
-      const raw = await res.json();
-      const filtered = brandFilter
-        ? raw.filter(t => (t.brand || '').toLowerCase() === brandFilter.toLowerCase())
-        : raw;
-
-      currentStudies = filtered.map(t => ({
-        id: t.id,
-        pmid: t.pmid,
-        pmcid: '',
-        doi: '',
-        isOpenAccess: false,
-        pubDate: t.category,
-        brand: t.brand,
-        active: t.active,
-        title: t.title,
-        journal: `${t.journal} • ${t.design}`,
-        abstractSummary: t.question,
-        keyConclusion: t.outcome,
-        rationale: t.rationale,
-        isCurated: true
-      }));
-
-      renderStudies(
-        currentStudies,
-        brandFilter ? `Product Dossier: ${brandFilter} (${currentStudies.length} studies)` : `Curated Molecule Briefs (${currentStudies.length} studies)`
-      );
-    } catch (e) {
-      document.getElementById('cardsList').innerHTML =
-        '<div class="empty">No curated briefs found in trials.json.</div>';
-    }
-  }
-
-  function toggleSave(id) {
-    const exists = savedStudies.some(s => s.id === id);
-    if (exists) {
-      savedStudies = savedStudies.filter(s => s.id !== id);
-    } else {
-      const found = currentStudies.find(s => s.id === id);
-      if (found) savedStudies.unshift(found);
-    }
-    localStorage.setItem('meditrue_saved_studies_v2', JSON.stringify(savedStudies));
-    if (activeTopic === 'saved') {
-      currentStudies = savedStudies;
-      renderStudies(currentStudies, `Showing ${savedStudies.length} bookmarked studies`);
-    } else {
-      renderStudies(currentStudies, document.getElementById('statusText').textContent);
-    }
-  }
-
-  function shareWhatsApp(id) {
-    const s = currentStudies.find(x => x.id === id) || savedStudies.find(x => x.id === id);
-    if (!s) return;
-    const pubmedUrl = s.pmid
-      ? `https://pubmed.ncbi.nlm.nih.gov/${s.pmid}/`
-      : (s.doi ? `https://doi.org/${s.doi}` : window.location.href);
-
-    const lines = [
-      `*Clinical Trial Update — Meditrue Medical Affairs*`,
-      ``,
-      `*Study:* ${s.title}`,
-      `*Journal / Date:* ${s.journal} (${s.pubDate})`,
-      s.keyConclusion ? `*Key Finding:* ${s.keyConclusion}` : `*Summary:* ${s.abstractSummary}`,
-      ``,
-      `Read on PubMed: ${pubmedUrl}`,
-      `Live Evidence Radar: ${window.location.origin + window.location.pathname}`
-    ];
-    window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
-  }
-
-  function renderStudies(list, statusLabel) {
+  function renderList(statusLabel) {
     document.getElementById('statusText').textContent = statusLabel;
-    const container = document.getElementById('cardsList');
-
-    if (!list.length) {
-      container.innerHTML = `<div class="empty">No trials matched this filter. Try broader clinical keywords or tap <strong>Reset to Latest Feed</strong>.</div>`;
+    const wrap = document.getElementById('cardsList');
+    if (!studies.length) {
+      wrap.innerHTML = '<div class="empty">No studies matched these filters. Try setting <strong>Type: All Publications</strong> or <strong>Years: All</strong>.</div>';
       return;
     }
 
-    container.innerHTML = list.map(s => {
-      const isSaved = savedStudies.some(x => x.id === s.id);
+    wrap.innerHTML = studies.map((s, idx) => {
+      const isSaved = savedList.some(x => x.id === s.id);
       const pubUrl = s.pmid
         ? `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(s.pmid)}/`
         : (s.doi ? `https://doi.org/${encodeURIComponent(s.doi)}` : '#');
-      const fullTextUrl = s.pmcid
+      const pmcUrl = s.pmcid
         ? `https://europepmc.org/article/PMC/${encodeURIComponent(s.pmcid)}`
         : '';
+      const shortAbs = s.fullAbstract.length > 290
+        ? s.fullAbstract.slice(0, 290).trim() + '...'
+        : s.fullAbstract;
+      const needsExpand = s.fullAbstract.length > 290;
 
       return `
         <article class="card" id="${esc(s.id)}">
           <div class="badges">
-            <span class="badge badge-date">${esc(s.pubDate)}</span>
-            ${s.brand ? `<span class="badge badge-brand">${esc(s.brand)}</span>` : ''}
-            ${s.isOpenAccess ? `<span class="badge badge-oa">Open Access</span>` : ''}
-            ${s.pmid ? `<span class="badge badge-pmid">PMID: ${esc(s.pmid)}</span>` : ''}
+            <span class="badge b-date">${esc(s.pubDate)}</span>
+            ${s.citedBy > 0 ? `<span class="badge b-cited">Cited: ${s.citedBy}</span>` : ''}
+            ${s.isOpenAccess ? `<span class="badge b-oa">Free Full Text</span>` : ''}
+            ${s.pmid ? `<span class="badge b-pmid">PMID: ${esc(s.pmid)}</span>` : ''}
           </div>
 
-          <h2 class="study-title">${esc(s.title)}</h2>
+          <h2 class="title">${esc(s.title)}</h2>
           <div class="meta">${esc(s.journal)}</div>
+          ${s.authors ? `<div class="authors">${esc(s.authors)}</div>` : ''}
 
-          ${s.keyConclusion ? `
-            <div class="outcome-box">
-              <span class="block-label">${s.isCurated ? 'Key Clinical Outcome' : 'Highlighted Result / Conclusion'}</span>
-              ${esc(s.keyConclusion)}
+          ${s.conclusion ? `
+            <div class="highlight-box">
+              <span class="lbl">Key Outcome / Conclusion</span>
+              ${esc(s.conclusion)}
             </div>
           ` : ''}
 
-          <div class="abstract-box">
-            <span class="block-label">${s.isCurated ? 'Clinical Question' : 'Abstract Overview'}</span>
-            ${esc(s.abstractSummary)}
+          <div class="abs-box">
+            <span class="lbl">Abstract</span>
+            <span id="abs-${idx}">${esc(shortAbs)}</span>
+            ${needsExpand ? `<br><button class="toggle-abs" onclick="toggleAbs(${idx})">Read full abstract ▾</button>` : ''}
           </div>
 
           <div class="actions">
-            <a class="btn btn-pubmed" href="${pubUrl}" target="_blank" rel="noopener">PubMed ↗</a>
-            ${fullTextUrl ? `<a class="btn btn-pubmed" href="${fullTextUrl}" target="_blank" rel="noopener">Full Text ↗</a>` : ''}
-            <button class="btn btn-star ${isSaved ? 'saved' : ''}" onclick="toggleSave('${esc(s.id)}')">${isSaved ? '★ Saved' : '☆ Save'}</button>
-            <button class="btn btn-wa" onclick="shareWhatsApp('${esc(s.id)}')">Share</button>
+            <a class="btn btn-pub" href="${pubUrl}" target="_blank" rel="noopener">PubMed ↗</a>
+            ${pmcUrl ? `<a class="btn btn-pub" href="${pmcUrl}" target="_blank" rel="noopener">Full Text ↗</a>` : ''}
+            <button class="btn btn-save ${isSaved ? 'saved' : ''}" onclick="toggleSave('${esc(s.id)}')">${isSaved ? '★ Saved' : '☆ Save'}</button>
+            <button class="btn btn-wa" onclick="shareWA('${esc(s.id)}')">Share</button>
           </div>
         </article>
       `;
     }).join('');
   }
 
+  function toggleAbs(idx) {
+    const s = studies[idx];
+    const el = document.getElementById(`abs-${idx}`);
+    const btn = el.parentElement.querySelector('.toggle-abs');
+    if (btn.dataset.open === '1') {
+      el.textContent = s.fullAbstract.slice(0, 290).trim() + '...';
+      btn.textContent = 'Read full abstract ▾';
+      btn.dataset.open = '0';
+    } else {
+      el.textContent = s.fullAbstract;
+      btn.textContent = 'Show less ▴';
+      btn.dataset.open = '1';
+    }
+  }
+
+  function chooseSpecialty(id) {
+    activeSpec = id;
+    renderChips();
+    runSearch(false);
+  }
+
+  function toggleSave(id) {
+    const exists = savedList.some(x => x.id === id);
+    if (exists) {
+      savedList = savedList.filter(x => x.id !== id);
+    } else {
+      const found = studies.find(x => x.id === id);
+      if (found) savedList.unshift(found);
+    }
+    localStorage.setItem('obgyn_radar_saved_v1', JSON.stringify(savedList));
+    if (activeSpec === 'saved') {
+      studies = savedList;
+      renderList(`Showing ${savedList.length} saved studies`);
+    } else {
+      renderList(document.getElementById('statusText').textContent);
+    }
+  }
+
+  function shareWA(id) {
+    const s = studies.find(x => x.id === id) || savedList.find(x => x.id === id);
+    if (!s) return;
+    const pubUrl = s.pmid
+      ? `https://pubmed.ncbi.nlm.nih.gov/${s.pmid}/`
+      : (s.doi ? `https://doi.org/${s.doi}` : window.location.href);
+
+    const text = [
+      `*Clinical Literature Update*`,
+      ``,
+      `*${s.title}*`,
+      `_${s.journal}_ (${s.pubDate})`,
+      s.conclusion ? `\n*Key Finding:* ${s.conclusion}` : '',
+      `\nPubMed: ${pubUrl}`,
+      `Explore more trials: ${window.location.origin + window.location.pathname}`
+    ].filter(Boolean).join('\n');
+
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+  }
+
   document.getElementById('searchForm').addEventListener('submit', (e) => {
     e.preventDefault();
-    const q = document.getElementById('searchInput').value.trim();
-    document.getElementById('clearSearch').style.display = q ? 'block' : 'none';
-    if (!q) {
-      selectTopic(activeTopic === 'curated' || activeTopic === 'saved' ? 'latest' : activeTopic);
-      return;
-    }
-    if (activeTopic === 'curated' || activeTopic === 'saved') {
-      activeTopic = 'latest';
+    if (activeSpec === 'saved') {
+      activeSpec = 'all';
       renderChips();
     }
-    fetchLiveTrials(`(${q})`, `Live PubMed results for "${q}"`);
+    runSearch(false);
   });
 
   document.getElementById('searchInput').addEventListener('input', (e) => {
-    document.getElementById('clearSearch').style.display = e.target.value.trim() ? 'block' : 'none';
+    document.getElementById('clearBtn').style.display = e.target.value.trim() ? 'block' : 'none';
   });
 
-  document.getElementById('clearSearch').addEventListener('click', () => {
+  document.getElementById('clearBtn').addEventListener('click', () => {
     document.getElementById('searchInput').value = '';
-    document.getElementById('clearSearch').style.display = 'none';
-    selectTopic('latest');
+    document.getElementById('clearBtn').style.display = 'none';
+    runSearch(false);
   });
+
+  ['sortSelect', 'yearSelect', 'typeSelect'].forEach(id => {
+    document.getElementById(id).addEventListener('change', () => {
+      if (activeSpec === 'saved') {
+        activeSpec = 'all';
+        renderChips();
+      }
+      runSearch(false);
+    });
+  });
+
+  document.getElementById('loadMoreBtn').addEventListener('click', () => runSearch(true));
 
   document.getElementById('resetBtn').addEventListener('click', () => {
-    brandFilter = '';
+    activeSpec = 'all';
     document.getElementById('searchInput').value = '';
-    document.getElementById('clearSearch').style.display = 'none';
-    history.replaceState(null, '', window.location.pathname);
-    selectTopic('latest');
+    document.getElementById('clearBtn').style.display = 'none';
+    document.getElementById('sortSelect').value = 'P_PDATE_D desc';
+    document.getElementById('yearSelect').value = 'ALL';
+    document.getElementById('typeSelect').value = 'TRIALS';
+    renderChips();
+    runSearch(false);
   });
 
   renderChips();
-  selectTopic(activeTopic);
+  runSearch(false);
 </script>
 </body>
 </html>
